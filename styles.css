@@ -1,0 +1,294 @@
+* { /* Reset */
+  box-sizing: border-box; /* Padding counts inside the width */
+  margin: 0; /* No default outer space */
+  padding: 0; /* No default inner space */
+} /* End of: Reset */
+body { /* Page look */
+  background: #151515; /* Near-black so photos stand out */
+  color: #f2eee6; /* Warm off-white text */
+  font-family: Georgia, serif; /* Gallery-like font */
+  text-align: center; /* Center text */
+  padding: 2rem 1rem; /* Breathing room */
+  overflow-x: clip; /* No sideways scroll, and sticky still works */
+} /* End of: Page look */
+h1 { /* Main heading */
+  font-size: clamp(1.6rem, 6vw, 2.6rem); /* Scales with screen */
+  margin: 0.5rem 0; /* Space around */
+} /* End of: Main heading */
+.tag { /* Concept label */
+  font-size: 0.8rem; /* Small */
+  color: #d9a441; /* Gold */
+} /* End of: Concept label */
+img { /* All photos */
+  display: block; /* No gap underneath */
+  width: 100%; /* Fill the width */
+  object-fit: cover; /* Crop, never stretch */
+} /* End of: All photos */
+.hero { /* Big photo */
+  width: min(100%, 960px); /* Wide, but fits phones */
+  margin: 2rem auto; /* Centered */
+  border: 8px solid #f2eee6; /* White print border */
+} /* End of: Big photo */
+.hero img { /* Hero size */
+  height: auto; /* Keep its shape */
+} /* End of: Hero size */
+.track { /* Scroll distance for the flip book */
+  height: 600vh; /* About half a screen of scroll per page */
+  view-timeline-name: --book; /* Scrolling through this drives the animation */
+} /* End of: Scroll distance for the flip book */
+.stage { /* Pinned viewing area */
+  position: sticky; /* Stays put while scrolling */
+  top: max(0px, calc(50vh - min(21rem, 34vw) - 3rem)); /* Pins near the middle of the screen */
+  padding-block: 2.5rem; /* Room for the page stacks */
+  display: flex; /* Stack text and book */
+  flex-direction: column; /* Top to bottom */
+  justify-content: center; /* Center vertically */
+  align-items: center; /* Center sideways */
+  gap: 2rem; /* Room for the page piles */
+} /* End of: Pinned viewing area */
+.book { /* The flip book */
+  position: relative; /* Pages sit inside */
+  width: min(100%, 960px, (100vh - 14rem) * 1.5); /* Always fits on screen */
+  aspect-ratio: 3 / 2; /* Photo shape */
+  perspective: 1800px; /* 3D depth */
+} /* End of: The flip book */
+.half { /* Half a photo */
+  position: absolute; /* Placed in the book */
+  left: 0; /* Left edge */
+  width: 100%; /* Full width */
+  height: 50%; /* Half height */
+  overflow: hidden; /* Hide the other half */
+  border-inline: 6px solid #f2eee6; /* White page sides */
+} /* End of: Half a photo */
+.half img { /* Photo inside a half */
+  height: 200%; /* Full photo height */
+} /* End of: Photo inside a half */
+.top { /* Upper spot */
+  top: 0; /* Top */
+  border-top: 6px solid #f2eee6; /* White top edge */
+} /* End of: Upper spot */
+.bottom { /* Lower spot */
+  top: 50%; /* Below the spindle */
+  border-bottom: 6px solid #f2eee6; /* White bottom edge */
+} /* End of: Lower spot */
+.bottom img { /* Lower part of photo */
+  transform: translateY(-50%); /* Slide up by half */
+} /* End of: Lower part of photo */
+.flap { /* One page */
+  position: absolute; /* Stacked */
+  left: 0; /* Left edge */
+  top: 0; /* Starts on top half */
+  width: 100%; /* Full width */
+  height: 50%; /* Half height */
+  transform-origin: center bottom; /* Hinged at the middle */
+  transform-style: preserve-3d; /* Front and back in 3D */
+  z-index: var(--before); /* Order before flipping */
+  animation: turn linear both; /* Flip animation */
+  animation-timeline: --book; /* Driven by scrolling, not time */
+} /* End of: One page */
+.face { /* Page side */
+  top: 0; /* Fill the page */
+  height: 100%; /* Fill the page */
+  backface-visibility: hidden; /* Solid, never see-through */
+} /* End of: Page side */
+.front { /* Front side */
+  border-top: 6px solid #f2eee6; /* White edge */
+} /* End of: Front side */
+.back { /* Back side */
+  transform: rotateX(180deg); /* Faces out after the flip */
+  border-bottom: 6px solid #f2eee6; /* White edge */
+} /* End of: Back side */
+.back img { /* Lower part of next photo */
+  transform: translateY(-50%); /* Slide up by half */
+} /* End of: Lower part of next photo */
+.flap:nth-of-type(4) { /* Page 1 order and scroll slice */
+  --before: 12; /* Earlier pages on top at first */
+  --after: 1; /* Latest flipped on top later */
+  animation-range: contain 0.000% contain 9.091%; /* Flips during slice 1 of 11 */
+} /* End of: Page 1 order and scroll slice */
+.flap:nth-of-type(5) { /* Page 2 order and scroll slice */
+  --before: 11; /* Earlier pages on top at first */
+  --after: 2; /* Latest flipped on top later */
+  animation-range: contain 9.091% contain 18.182%; /* Flips during slice 2 of 11 */
+} /* End of: Page 2 order and scroll slice */
+.flap:nth-of-type(6) { /* Page 3 order and scroll slice */
+  --before: 10; /* Earlier pages on top at first */
+  --after: 3; /* Latest flipped on top later */
+  animation-range: contain 18.182% contain 27.273%; /* Flips during slice 3 of 11 */
+} /* End of: Page 3 order and scroll slice */
+.flap:nth-of-type(7) { /* Page 4 order and scroll slice */
+  --before: 9; /* Earlier pages on top at first */
+  --after: 4; /* Latest flipped on top later */
+  animation-range: contain 27.273% contain 36.364%; /* Flips during slice 4 of 11 */
+} /* End of: Page 4 order and scroll slice */
+.flap:nth-of-type(8) { /* Page 5 order and scroll slice */
+  --before: 8; /* Earlier pages on top at first */
+  --after: 5; /* Latest flipped on top later */
+  animation-range: contain 36.364% contain 45.455%; /* Flips during slice 5 of 11 */
+} /* End of: Page 5 order and scroll slice */
+.flap:nth-of-type(9) { /* Page 6 order and scroll slice */
+  --before: 7; /* Earlier pages on top at first */
+  --after: 6; /* Latest flipped on top later */
+  animation-range: contain 45.455% contain 54.545%; /* Flips during slice 6 of 11 */
+} /* End of: Page 6 order and scroll slice */
+.flap:nth-of-type(10) { /* Page 7 order and scroll slice */
+  --before: 6; /* Earlier pages on top at first */
+  --after: 7; /* Latest flipped on top later */
+  animation-range: contain 54.545% contain 63.636%; /* Flips during slice 7 of 11 */
+} /* End of: Page 7 order and scroll slice */
+.flap:nth-of-type(11) { /* Page 8 order and scroll slice */
+  --before: 5; /* Earlier pages on top at first */
+  --after: 8; /* Latest flipped on top later */
+  animation-range: contain 63.636% contain 72.727%; /* Flips during slice 8 of 11 */
+} /* End of: Page 8 order and scroll slice */
+.flap:nth-of-type(12) { /* Page 9 order and scroll slice */
+  --before: 4; /* Earlier pages on top at first */
+  --after: 9; /* Latest flipped on top later */
+  animation-range: contain 72.727% contain 81.818%; /* Flips during slice 9 of 11 */
+} /* End of: Page 9 order and scroll slice */
+.flap:nth-of-type(13) { /* Page 10 order and scroll slice */
+  --before: 3; /* Earlier pages on top at first */
+  --after: 10; /* Latest flipped on top later */
+  animation-range: contain 81.818% contain 90.909%; /* Flips during slice 10 of 11 */
+} /* End of: Page 10 order and scroll slice */
+.flap:nth-of-type(14) { /* Page 11 order and scroll slice */
+  --before: 2; /* Earlier pages on top at first */
+  --after: 11; /* Latest flipped on top later */
+  animation-range: contain 90.909% contain 100.000%; /* Flips during slice 11 of 11 */
+} /* End of: Page 11 order and scroll slice */
+@keyframes turn { /* One page turning */
+  0% { /* Not flipped */
+    transform: rotateX(0deg); /* Standing */
+    z-index: var(--before); /* Original order */
+  } /* End of: Not flipped */
+  49.9% { /* Just before halfway */
+    z-index: var(--before); /* Still original order */
+  } /* End of: Just before halfway */
+  50% { /* Halfway */
+    z-index: var(--after); /* Move to the flipped pile */
+  } /* End of: Halfway */
+  100% { /* Flipped */
+    transform: rotateX(-180deg); /* Folded down */
+    z-index: var(--after); /* Flipped order */
+  } /* End of: Flipped */
+} /* End of page turn */
+.book::after { /* Spindle ends and page seam */
+  content: ""; /* Creates the bar */
+  position: absolute; /* Over the pages */
+  left: -14px; /* Sticks out left */
+  right: -14px; /* Sticks out right */
+  top: calc(50% - 1px); /* Middle */
+  height: 2px; /* Hairline seam */
+  background: linear-gradient(90deg, #d9a441 14px, rgb(0 0 0 / 0.4) 14px calc(100% - 14px), #d9a441 calc(100% - 14px)); /* Gold only outside the photo */
+  box-shadow: none; /* No shading on the photo */
+  z-index: 30; /* Above pages */
+} /* End of: Spindle ends and page seam */
+.pile { /* Stack of page edges */
+  position: absolute; /* Outside the photo */
+  left: 8px; /* Slightly narrower */
+  right: 8px; /* Slightly narrower */
+  height: 30px; /* Thickness of the stack */
+  background: repeating-linear-gradient(#f2eee6 0 2px, #6b675f 2px 3px); /* Lines look like page edges */
+  animation-timeline: --book; /* Follows the scroll */
+  animation-range: contain 0% contain 100%; /* Across the whole book */
+} /* End of: Stack of page edges */
+.pile-top { /* Waiting pages */
+  bottom: 100%; /* Above the book */
+  transform-origin: bottom; /* Shrinks toward the book */
+  animation-name: shrink; /* Gets thinner */
+  animation-timing-function: linear; /* Evenly */
+  animation-fill-mode: both; /* Holds the ends */
+} /* End of: Waiting pages */
+.pile-bottom { /* Flipped pages */
+  top: 100%; /* Below the book */
+  transform-origin: top; /* Grows from the book */
+  animation-name: grow; /* Gets thicker */
+  animation-timing-function: linear; /* Evenly */
+  animation-fill-mode: both; /* Holds the ends */
+} /* End of: Flipped pages */
+@keyframes shrink { /* Waiting pile */
+  from { /* Full */
+    transform: scaleY(1); /* All pages here */
+  } /* End of: Full */
+  to { /* Empty */
+    transform: scaleY(0.07); /* Almost none left */
+  } /* End of: Empty */
+} /* End of shrink */
+@keyframes grow { /* Flipped pile */
+  from { /* Empty */
+    transform: scaleY(0.07); /* Almost none yet */
+  } /* End of: Empty */
+  to { /* Full */
+    transform: scaleY(1); /* All pages here */
+  } /* End of: Full */
+} /* End of grow */
+.plain { /* Simple list, hidden normally */
+  display: none; /* Only used as a fallback */
+  list-style: none; /* No bullets */
+} /* End of: Simple list, hidden normally */
+.plain li { /* Fallback photo */
+  max-width: 960px; /* Not too wide */
+  margin: 0 auto 1rem; /* Space between */
+} /* End of: Fallback photo */
+.plain img { /* Fallback size */
+  height: auto; /* Keep shape */
+} /* End of: Fallback size */
+.prints { /* Print ordering area */
+  max-width: 960px; /* Match the photos */
+  margin: 3rem auto 0; /* Centered with space above */
+} /* End of: Print ordering area */
+.shop { /* Photo grid */
+  display: grid; /* Rows and columns */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); /* As many columns as fit */
+  gap: 1.5rem; /* Space between */
+  margin-top: 1.5rem; /* Below the text */
+  list-style: none; /* No bullets */
+} /* End of: Photo grid */
+.shop img { /* Small photo */
+  height: auto; /* Keep its height in ratio */
+  aspect-ratio: 3 / 2; /* Same shape for all */
+} /* End of: Small photo */
+.shop a { /* Order button */
+  display: block; /* Full width, easy to tap */
+  padding: 0.6rem; /* Room around the text */
+  border: 2px solid #d9a441; /* Gold outline */
+  color: #f2eee6; /* Readable text */
+  text-decoration: none; /* No underline */
+} /* End of: Order button */
+.menu { /* Site menu */
+  display: flex; /* In a row */
+  flex-wrap: wrap; /* Wraps on small phones */
+  justify-content: center; /* Centered */
+  gap: 1.5rem; /* Space between links */
+  margin-top: 0.5rem; /* Below the name */
+} /* End of: Site menu */
+.menu a, .text a { /* Links */
+  color: #f2eee6; /* Readable */
+  text-underline-offset: 0.3em; /* Space under the text */
+  text-decoration-color: #d9a441; /* Gold underline */
+  padding: 0.4rem 0; /* Easier to tap */
+} /* End of: Links */
+.text { /* About and contact */
+  max-width: 600px; /* Comfortable reading width */
+  margin: 4rem auto 0; /* Centered with space above */
+  line-height: 1.7; /* Easy to read */
+} /* End of: About and contact */
+footer { /* Bottom note */
+  margin-top: 2rem; /* Space above */
+} /* End of: Bottom note */
+@supports not (animation-timeline: view()) { /* Browser cannot do scroll animation */
+  .track { /* Hide the flip book */
+    display: none; /* Not shown */
+  } /* End of: Hide the flip book */
+  .plain { /* Show the list */
+    display: block; /* Shown */
+  } /* End of: Show the list */
+} /* End of: Browser cannot do scroll animation */
+@media (prefers-reduced-motion: reduce) { /* Motion turned off */
+  .track { /* Hide the flip book */
+    display: none; /* Not shown */
+  } /* End of: Hide the flip book */
+  .plain { /* Show the list */
+    display: block; /* Shown */
+  } /* End of: Show the list */
+} /* End of: Motion turned off */

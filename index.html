@@ -1,0 +1,160 @@
+<!DOCTYPE html> <!-- Tells the browser this is HTML5 -->
+<html lang="en"> <!-- Page root, language English -->
+<head> <!-- Info about the page -->
+  <meta charset="UTF-8"> <!-- Text encoding -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fit the screen width on phones -->
+  <meta name="robots" content="noindex"> <!-- Keep the mock-up out of search results -->
+  <title>Rick Casey Photography (concept)</title> <!-- Browser tab name -->
+  <link rel="stylesheet" href="styles.css"> <!-- All styling lives in styles.css -->
+</head> <!-- End of head -->
+<body> <!-- Visible page -->
+  <header> <!-- Top of the page -->
+    <h1>Rick Casey Photography</h1> <!-- Main heading -->
+    <nav class="menu" aria-label="Main"> <!-- Site menu -->
+      <a href="#gallery">Gallery</a> <!-- Jumps to Gallery -->
+      <a href="#prints-title">Prints</a> <!-- Jumps to Prints -->
+      <a href="#about">About</a> <!-- Jumps to About -->
+      <a href="#contact">Contact</a> <!-- Jumps to Contact -->
+    </nav> <!-- End of menu -->
+  </header> <!-- End of header -->
+  <main> <!-- Main content -->
+    <section class="hero" aria-label="Featured photo"> <!-- The big opening photo -->
+      <img src="images/hero.jpg" width="1600" height="1067" alt="Misty river at sunrise with hills beyond a stone wall"> <!-- Hero photo -->
+    </section> <!-- End of hero -->
+    <section class="track" id="gallery" aria-label="Flip book"> <!-- Tall area: scrolling through it flips the pages -->
+      <div class="stage"> <!-- Stays on screen while you scroll the tall area -->
+        <p>Scroll to flip</p> <!-- Instruction -->
+        <div class="book"> <!-- The flip book -->
+          <div class="pile pile-top"></div> <!-- Edges of the pages still waiting -->
+          <div class="half top last"><img src="images/photo-12.jpg" width="1600" height="1067" alt=""></div> <!-- Top of the last photo, under all pages -->
+          <div class="half bottom first"><img src="images/photo-01.jpg" width="1600" height="1067" alt=""></div> <!-- Bottom of the first photo, under all pages -->
+          <div class="flap"> <!-- Page 1 -->
+            <div class="half face front"><img src="images/photo-01.jpg" width="1600" height="1067" alt="A winding country road between stone walls and bare trees"></div> <!-- Front: top of photo 1 -->
+            <div class="half face back"><img src="images/photo-02.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 2 -->
+          </div> <!-- End of page 1 -->
+          <div class="flap"> <!-- Page 2 -->
+            <div class="half face front"><img src="images/photo-02.jpg" width="1600" height="1067" alt="An old brick storefront in warm evening light"></div> <!-- Front: top of photo 2 -->
+            <div class="half face back"><img src="images/photo-03.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 3 -->
+          </div> <!-- End of page 2 -->
+          <div class="flap"> <!-- Page 3 -->
+            <div class="half face front"><img src="images/photo-03.jpg" width="1600" height="1067" alt="A wooden dock reaching into calm, misty water"></div> <!-- Front: top of photo 3 -->
+            <div class="half face back"><img src="images/photo-04.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 4 -->
+          </div> <!-- End of page 3 -->
+          <div class="flap"> <!-- Page 4 -->
+            <div class="half face front"><img src="images/photo-04.jpg" width="1600" height="1067" alt="A frost-covered oak leaf on the ground"></div> <!-- Front: top of photo 4 -->
+            <div class="half face back"><img src="images/photo-05.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 5 -->
+          </div> <!-- End of page 4 -->
+          <div class="flap"> <!-- Page 5 -->
+            <div class="half face front"><img src="images/photo-05.jpg" width="1600" height="1067" alt="A steel truss bridge over a river at blue hour"></div> <!-- Front: top of photo 5 -->
+            <div class="half face back"><img src="images/photo-06.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 6 -->
+          </div> <!-- End of page 5 -->
+          <div class="flap"> <!-- Page 6 -->
+            <div class="half face front"><img src="images/photo-06.jpg" width="1600" height="1067" alt="A weathered red barn in a snowy field"></div> <!-- Front: top of photo 6 -->
+            <div class="half face back"><img src="images/photo-07.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 7 -->
+          </div> <!-- End of page 6 -->
+          <div class="flap"> <!-- Page 7 -->
+            <div class="half face front"><img src="images/photo-07.jpg" width="1600" height="1067" alt="A great blue heron wading in shallow water"></div> <!-- Front: top of photo 7 -->
+            <div class="half face back"><img src="images/photo-08.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 8 -->
+          </div> <!-- End of page 7 -->
+          <div class="flap"> <!-- Page 8 -->
+            <div class="half face front"><img src="images/photo-08.jpg" width="1600" height="1067" alt="City street seen through a rainy windshield"></div> <!-- Front: top of photo 8 -->
+            <div class="half face back"><img src="images/photo-09.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 9 -->
+          </div> <!-- End of page 8 -->
+          <div class="flap"> <!-- Page 9 -->
+            <div class="half face front"><img src="images/photo-09.jpg" width="1600" height="1067" alt="Weathered hands holding a vintage film camera"></div> <!-- Front: top of photo 9 -->
+            <div class="half face back"><img src="images/photo-10.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 10 -->
+          </div> <!-- End of page 9 -->
+          <div class="flap"> <!-- Page 10 -->
+            <div class="half face front"><img src="images/photo-10.jpg" width="1600" height="1067" alt="A river winding between wooded hills at sunset"></div> <!-- Front: top of photo 10 -->
+            <div class="half face back"><img src="images/photo-11.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 11 -->
+          </div> <!-- End of page 10 -->
+          <div class="flap"> <!-- Page 11 -->
+            <div class="half face front"><img src="images/photo-11.jpg" width="1600" height="1067" alt="A snowy park bench under a lit streetlamp at night"></div> <!-- Front: top of photo 11 -->
+            <div class="half face back"><img src="images/photo-12.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 12 -->
+          </div> <!-- End of page 11 -->
+          <div class="pile pile-bottom"></div> <!-- Edges of the pages already flipped -->
+        </div> <!-- End of book -->
+      </div> <!-- End of stage -->
+    </section> <!-- End of flip book area -->
+    <ul class="plain"> <!-- Simple list for browsers without scroll animation, or with motion turned off -->
+      <li><img src="images/photo-01.jpg" width="1600" height="1067" alt="A winding country road between stone walls and bare trees" loading="lazy"></li> <!-- Photo 1 -->
+      <li><img src="images/photo-02.jpg" width="1600" height="1067" alt="An old brick storefront in warm evening light" loading="lazy"></li> <!-- Photo 2 -->
+      <li><img src="images/photo-03.jpg" width="1600" height="1067" alt="A wooden dock reaching into calm, misty water" loading="lazy"></li> <!-- Photo 3 -->
+      <li><img src="images/photo-04.jpg" width="1600" height="1067" alt="A frost-covered oak leaf on the ground" loading="lazy"></li> <!-- Photo 4 -->
+      <li><img src="images/photo-05.jpg" width="1600" height="1067" alt="A steel truss bridge over a river at blue hour" loading="lazy"></li> <!-- Photo 5 -->
+      <li><img src="images/photo-06.jpg" width="1600" height="1067" alt="A weathered red barn in a snowy field" loading="lazy"></li> <!-- Photo 6 -->
+      <li><img src="images/photo-07.jpg" width="1600" height="1067" alt="A great blue heron wading in shallow water" loading="lazy"></li> <!-- Photo 7 -->
+      <li><img src="images/photo-08.jpg" width="1600" height="1067" alt="City street seen through a rainy windshield" loading="lazy"></li> <!-- Photo 8 -->
+      <li><img src="images/photo-09.jpg" width="1600" height="1067" alt="Weathered hands holding a vintage film camera" loading="lazy"></li> <!-- Photo 9 -->
+      <li><img src="images/photo-10.jpg" width="1600" height="1067" alt="A river winding between wooded hills at sunset" loading="lazy"></li> <!-- Photo 10 -->
+      <li><img src="images/photo-11.jpg" width="1600" height="1067" alt="A snowy park bench under a lit streetlamp at night" loading="lazy"></li> <!-- Photo 11 -->
+      <li><img src="images/photo-12.jpg" width="1600" height="1067" alt="Small boats moored at a marina on a calm river" loading="lazy"></li> <!-- Photo 12 -->
+    </ul> <!-- End of simple list -->
+    <section class="prints" aria-labelledby="prints-title"> <!-- Where visitors ask for prints -->
+      <h2 id="prints-title">Order prints</h2> <!-- Section heading -->
+      <p>Pick a photo. Available in 8×10, 11×14 and 16×20. Email for pricing.</p> <!-- Sizes are placeholders until Rick decides -->
+      <ul class="shop"> <!-- Grid of photos to order -->
+        <li> <!-- Print choice 1 -->
+          <img src="images/photo-01.jpg" width="1600" height="1067" alt="A winding country road between stone walls and bare trees" loading="lazy"> <!-- Small version of photo 1 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%201&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 1</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 1 -->
+        <li> <!-- Print choice 2 -->
+          <img src="images/photo-02.jpg" width="1600" height="1067" alt="An old brick storefront in warm evening light" loading="lazy"> <!-- Small version of photo 2 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%202&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 2</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 2 -->
+        <li> <!-- Print choice 3 -->
+          <img src="images/photo-03.jpg" width="1600" height="1067" alt="A wooden dock reaching into calm, misty water" loading="lazy"> <!-- Small version of photo 3 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%203&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 3</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 3 -->
+        <li> <!-- Print choice 4 -->
+          <img src="images/photo-04.jpg" width="1600" height="1067" alt="A frost-covered oak leaf on the ground" loading="lazy"> <!-- Small version of photo 4 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%204&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 4</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 4 -->
+        <li> <!-- Print choice 5 -->
+          <img src="images/photo-05.jpg" width="1600" height="1067" alt="A steel truss bridge over a river at blue hour" loading="lazy"> <!-- Small version of photo 5 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%205&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 5</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 5 -->
+        <li> <!-- Print choice 6 -->
+          <img src="images/photo-06.jpg" width="1600" height="1067" alt="A weathered red barn in a snowy field" loading="lazy"> <!-- Small version of photo 6 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%206&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 6</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 6 -->
+        <li> <!-- Print choice 7 -->
+          <img src="images/photo-07.jpg" width="1600" height="1067" alt="A great blue heron wading in shallow water" loading="lazy"> <!-- Small version of photo 7 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%207&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 7</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 7 -->
+        <li> <!-- Print choice 8 -->
+          <img src="images/photo-08.jpg" width="1600" height="1067" alt="City street seen through a rainy windshield" loading="lazy"> <!-- Small version of photo 8 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%208&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 8</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 8 -->
+        <li> <!-- Print choice 9 -->
+          <img src="images/photo-09.jpg" width="1600" height="1067" alt="Weathered hands holding a vintage film camera" loading="lazy"> <!-- Small version of photo 9 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%209&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 9</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 9 -->
+        <li> <!-- Print choice 10 -->
+          <img src="images/photo-10.jpg" width="1600" height="1067" alt="A river winding between wooded hills at sunset" loading="lazy"> <!-- Small version of photo 10 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%2010&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 10</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 10 -->
+        <li> <!-- Print choice 11 -->
+          <img src="images/photo-11.jpg" width="1600" height="1067" alt="A snowy park bench under a lit streetlamp at night" loading="lazy"> <!-- Small version of photo 11 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%2011&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 11</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 11 -->
+        <li> <!-- Print choice 12 -->
+          <img src="images/photo-12.jpg" width="1600" height="1067" alt="Small boats moored at a marina on a calm river" loading="lazy"> <!-- Small version of photo 12 -->
+          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%2012&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 12</a> <!-- Opens an email; example.com is a placeholder for his real address -->
+        </li> <!-- End of choice 12 -->
+      </ul> <!-- End of grid -->
+    </section> <!-- End of prints -->
+    <section class="text" id="about"> <!-- About the photographer -->
+      <h2>About</h2> <!-- Section heading -->
+      <p>Photographs by Rick Casey. His story goes here.</p> <!-- Waiting on his own words -->
+    </section> <!-- End of about -->
+    <section class="text" id="contact"> <!-- How to reach him -->
+      <h2>Contact</h2> <!-- Section heading -->
+      <p><a href="mailto:rick@example.com">Email Rick</a></p> <!-- example.com is a placeholder until he gives a real address -->
+    </section> <!-- End of contact -->
+  </main> <!-- End of main content -->
+  <footer> <!-- Bottom of the page -->
+    <p>Concept site by Guerz. Photos are AI stand-ins.</p> <!-- Says these are not his photos -->
+  </footer> <!-- End of footer -->
+</body> <!-- End of visible page -->
+</html> <!-- End of document -->
