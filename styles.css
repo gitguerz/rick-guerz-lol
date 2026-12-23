@@ -32,207 +32,279 @@ img { /* All photos */
 .hero img { /* Hero size */
   height: auto; /* Keep its shape */
 } /* End of: Hero size */
-.track { /* Scroll distance for the flip book */
-  height: 600vh; /* About half a screen of scroll per page */
-  view-timeline-name: --book; /* Scrolling through this drives the animation */
-} /* End of: Scroll distance for the flip book */
-.stage { /* Pinned viewing area */
-  position: sticky; /* Stays put while scrolling */
-  top: max(0px, calc(50vh - min(21rem, 34vw) - 3rem)); /* Pins near the middle of the screen */
-  padding-block: 2.5rem; /* Room for the page stacks */
+.stage { /* Holds the book */
   display: flex; /* Stack text and book */
   flex-direction: column; /* Top to bottom */
-  justify-content: center; /* Center vertically */
-  align-items: center; /* Center sideways */
-  gap: 2rem; /* Room for the page piles */
-} /* End of: Pinned viewing area */
+  align-items: center; /* Centered */
+  gap: 2.5rem; /* Room for the page piles */
+  padding-block: 2.5rem; /* Space around */
+} /* End of: Holds the book */
 .book { /* The flip book */
   position: relative; /* Pages sit inside */
-  width: min(100%, 960px, (100vh - 14rem) * 1.5); /* Always fits on screen */
+  width: min(100% - 4.5rem, 960px, (100vh - 10rem) * 1.5); /* Fits the screen, with room for the page edges */
   aspect-ratio: 3 / 2; /* Photo shape */
   perspective: 1800px; /* 3D depth */
+  perspective-origin: left center; /* A page turned 90 degrees vanishes edge-on */
 } /* End of: The flip book */
-.half { /* Half a photo */
-  position: absolute; /* Placed in the book */
-  left: 0; /* Left edge */
-  width: 100%; /* Full width */
-  height: 50%; /* Half height */
-  overflow: hidden; /* Hide the other half */
-  border-inline: 6px solid #f2eee6; /* White page sides */
-} /* End of: Half a photo */
-.half img { /* Photo inside a half */
-  height: 200%; /* Full photo height */
-} /* End of: Photo inside a half */
-.top { /* Upper spot */
-  top: 0; /* Top */
-  border-top: 6px solid #f2eee6; /* White top edge */
-} /* End of: Upper spot */
-.bottom { /* Lower spot */
-  top: 50%; /* Below the spindle */
-  border-bottom: 6px solid #f2eee6; /* White bottom edge */
-} /* End of: Lower spot */
-.bottom img { /* Lower part of photo */
-  transform: translateY(-50%); /* Slide up by half */
-} /* End of: Lower part of photo */
-.flap { /* One page */
-  position: absolute; /* Stacked */
-  left: 0; /* Left edge */
-  top: 0; /* Starts on top half */
-  width: 100%; /* Full width */
-  height: 50%; /* Half height */
-  transform-origin: center bottom; /* Hinged at the middle */
-  transform-style: preserve-3d; /* Front and back in 3D */
-  z-index: var(--before); /* Order before flipping */
-  animation: turn linear both; /* Flip animation */
-  animation-timeline: --book; /* Driven by scrolling, not time */
-} /* End of: One page */
-.face { /* Page side */
-  top: 0; /* Fill the page */
+.page { /* One whole photo page */
+  position: absolute; /* Stacked on each other */
+  inset: 0; /* Fill the book */
+  border: 6px solid #f2eee6; /* White print border */
+  background: #f2eee6; /* Solid paper */
+} /* End of: One whole photo page */
+.page img { /* The photo on a page */
   height: 100%; /* Fill the page */
-  backface-visibility: hidden; /* Solid, never see-through */
-} /* End of: Page side */
-.front { /* Front side */
-  border-top: 6px solid #f2eee6; /* White edge */
-} /* End of: Front side */
-.back { /* Back side */
-  transform: rotateX(180deg); /* Faces out after the flip */
-  border-bottom: 6px solid #f2eee6; /* White edge */
-} /* End of: Back side */
-.back img { /* Lower part of next photo */
-  transform: translateY(-50%); /* Slide up by half */
-} /* End of: Lower part of next photo */
-.flap:nth-of-type(4) { /* Page 1 order and scroll slice */
-  --before: 12; /* Earlier pages on top at first */
-  --after: 1; /* Latest flipped on top later */
-  animation-range: contain 0.000% contain 9.091%; /* Flips during slice 1 of 11 */
-} /* End of: Page 1 order and scroll slice */
-.flap:nth-of-type(5) { /* Page 2 order and scroll slice */
-  --before: 11; /* Earlier pages on top at first */
-  --after: 2; /* Latest flipped on top later */
-  animation-range: contain 9.091% contain 18.182%; /* Flips during slice 2 of 11 */
-} /* End of: Page 2 order and scroll slice */
-.flap:nth-of-type(6) { /* Page 3 order and scroll slice */
-  --before: 10; /* Earlier pages on top at first */
-  --after: 3; /* Latest flipped on top later */
-  animation-range: contain 18.182% contain 27.273%; /* Flips during slice 3 of 11 */
-} /* End of: Page 3 order and scroll slice */
-.flap:nth-of-type(7) { /* Page 4 order and scroll slice */
-  --before: 9; /* Earlier pages on top at first */
-  --after: 4; /* Latest flipped on top later */
-  animation-range: contain 27.273% contain 36.364%; /* Flips during slice 4 of 11 */
-} /* End of: Page 4 order and scroll slice */
-.flap:nth-of-type(8) { /* Page 5 order and scroll slice */
-  --before: 8; /* Earlier pages on top at first */
-  --after: 5; /* Latest flipped on top later */
-  animation-range: contain 36.364% contain 45.455%; /* Flips during slice 5 of 11 */
-} /* End of: Page 5 order and scroll slice */
-.flap:nth-of-type(9) { /* Page 6 order and scroll slice */
-  --before: 7; /* Earlier pages on top at first */
-  --after: 6; /* Latest flipped on top later */
-  animation-range: contain 45.455% contain 54.545%; /* Flips during slice 6 of 11 */
-} /* End of: Page 6 order and scroll slice */
-.flap:nth-of-type(10) { /* Page 7 order and scroll slice */
-  --before: 6; /* Earlier pages on top at first */
-  --after: 7; /* Latest flipped on top later */
-  animation-range: contain 54.545% contain 63.636%; /* Flips during slice 7 of 11 */
-} /* End of: Page 7 order and scroll slice */
-.flap:nth-of-type(11) { /* Page 8 order and scroll slice */
-  --before: 5; /* Earlier pages on top at first */
-  --after: 8; /* Latest flipped on top later */
-  animation-range: contain 63.636% contain 72.727%; /* Flips during slice 8 of 11 */
-} /* End of: Page 8 order and scroll slice */
-.flap:nth-of-type(12) { /* Page 9 order and scroll slice */
-  --before: 4; /* Earlier pages on top at first */
-  --after: 9; /* Latest flipped on top later */
-  animation-range: contain 72.727% contain 81.818%; /* Flips during slice 9 of 11 */
-} /* End of: Page 9 order and scroll slice */
-.flap:nth-of-type(13) { /* Page 10 order and scroll slice */
-  --before: 3; /* Earlier pages on top at first */
-  --after: 10; /* Latest flipped on top later */
-  animation-range: contain 81.818% contain 90.909%; /* Flips during slice 10 of 11 */
-} /* End of: Page 10 order and scroll slice */
-.flap:nth-of-type(14) { /* Page 11 order and scroll slice */
-  --before: 2; /* Earlier pages on top at first */
-  --after: 11; /* Latest flipped on top later */
-  animation-range: contain 90.909% contain 100.000%; /* Flips during slice 11 of 11 */
-} /* End of: Page 11 order and scroll slice */
-@keyframes turn { /* One page turning */
-  0% { /* Not flipped */
-    transform: rotateX(0deg); /* Standing */
-    z-index: var(--before); /* Original order */
-  } /* End of: Not flipped */
-  49.9% { /* Just before halfway */
-    z-index: var(--before); /* Still original order */
-  } /* End of: Just before halfway */
-  50% { /* Halfway */
-    z-index: var(--after); /* Move to the flipped pile */
-  } /* End of: Halfway */
-  100% { /* Flipped */
-    transform: rotateX(-180deg); /* Folded down */
-    z-index: var(--after); /* Flipped order */
-  } /* End of: Flipped */
-} /* End of page turn */
-.book::after { /* Spindle ends and page seam */
-  content: ""; /* Creates the bar */
-  position: absolute; /* Over the pages */
-  left: -14px; /* Sticks out left */
-  right: -14px; /* Sticks out right */
-  top: calc(50% - 1px); /* Middle */
-  height: 2px; /* Hairline seam */
-  background: linear-gradient(90deg, #d9a441 14px, rgb(0 0 0 / 0.4) 14px calc(100% - 14px), #d9a441 calc(100% - 14px)); /* Gold only outside the photo */
-  box-shadow: none; /* No shading on the photo */
-  z-index: 30; /* Above pages */
-} /* End of: Spindle ends and page seam */
+} /* End of: The photo on a page */
+.flap { /* A page that turns */
+  transform-origin: left center; /* Hinged on the left edge */
+  backface-visibility: hidden; /* Never see-through */
+  transition: transform 0.6s ease-in-out, visibility 0s 0s; /* Turn smoothly */
+} /* End of: A page that turns */
+.flap:nth-of-type(3) { /* Page 1 order */
+  z-index: 12; /* Earlier pages on top */
+} /* End of: Page 1 order */
+.flap:nth-of-type(4) { /* Page 2 order */
+  z-index: 11; /* Earlier pages on top */
+} /* End of: Page 2 order */
+.flap:nth-of-type(5) { /* Page 3 order */
+  z-index: 10; /* Earlier pages on top */
+} /* End of: Page 3 order */
+.flap:nth-of-type(6) { /* Page 4 order */
+  z-index: 9; /* Earlier pages on top */
+} /* End of: Page 4 order */
+.flap:nth-of-type(7) { /* Page 5 order */
+  z-index: 8; /* Earlier pages on top */
+} /* End of: Page 5 order */
+.flap:nth-of-type(8) { /* Page 6 order */
+  z-index: 7; /* Earlier pages on top */
+} /* End of: Page 6 order */
+.flap:nth-of-type(9) { /* Page 7 order */
+  z-index: 6; /* Earlier pages on top */
+} /* End of: Page 7 order */
+.flap:nth-of-type(10) { /* Page 8 order */
+  z-index: 5; /* Earlier pages on top */
+} /* End of: Page 8 order */
+.flap:nth-of-type(11) { /* Page 9 order */
+  z-index: 4; /* Earlier pages on top */
+} /* End of: Page 9 order */
+.flap:nth-of-type(12) { /* Page 10 order */
+  z-index: 3; /* Earlier pages on top */
+} /* End of: Page 10 order */
+.flap:nth-of-type(13) { /* Page 11 order */
+  z-index: 2; /* Earlier pages on top */
+} /* End of: Page 11 order */
+#p2:checked ~ .book .flap:nth-of-type(-n+3) { /* Photo 2: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 2: earlier pages turned away */
+#p3:checked ~ .book .flap:nth-of-type(-n+4) { /* Photo 3: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 3: earlier pages turned away */
+#p4:checked ~ .book .flap:nth-of-type(-n+5) { /* Photo 4: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 4: earlier pages turned away */
+#p5:checked ~ .book .flap:nth-of-type(-n+6) { /* Photo 5: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 5: earlier pages turned away */
+#p6:checked ~ .book .flap:nth-of-type(-n+7) { /* Photo 6: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 6: earlier pages turned away */
+#p7:checked ~ .book .flap:nth-of-type(-n+8) { /* Photo 7: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 7: earlier pages turned away */
+#p8:checked ~ .book .flap:nth-of-type(-n+9) { /* Photo 8: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 8: earlier pages turned away */
+#p9:checked ~ .book .flap:nth-of-type(-n+10) { /* Photo 9: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 9: earlier pages turned away */
+#p10:checked ~ .book .flap:nth-of-type(-n+11) { /* Photo 10: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 10: earlier pages turned away */
+#p11:checked ~ .book .flap:nth-of-type(-n+12) { /* Photo 11: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 11: earlier pages turned away */
+#p12:checked ~ .book .flap:nth-of-type(-n+13) { /* Photo 12: earlier pages turned away */
+  transform: rotateY(-90deg); /* Turned right to left, edge-on */
+  visibility: hidden; /* Gone once turned */
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
+} /* End of: Photo 12: earlier pages turned away */
 .pile { /* Stack of page edges */
   position: absolute; /* Outside the photo */
-  left: 8px; /* Slightly narrower */
-  right: 8px; /* Slightly narrower */
-  height: 30px; /* Thickness of the stack */
-  background: repeating-linear-gradient(#f2eee6 0 2px, #6b675f 2px 3px); /* Lines look like page edges */
-  animation-timeline: --book; /* Follows the scroll */
-  animation-range: contain 0% contain 100%; /* Across the whole book */
+  top: 8px; /* Slightly shorter */
+  bottom: 8px; /* Slightly shorter */
+  width: 28px; /* Thickness of the stack */
+  background: repeating-linear-gradient(90deg, #f2eee6 0 2px, #6b675f 2px 3px); /* Lines look like page edges */
+  transition: transform 0.6s; /* Thickness changes smoothly */
 } /* End of: Stack of page edges */
-.pile-top { /* Waiting pages */
-  bottom: 100%; /* Above the book */
-  transform-origin: bottom; /* Shrinks toward the book */
-  animation-name: shrink; /* Gets thinner */
-  animation-timing-function: linear; /* Evenly */
-  animation-fill-mode: both; /* Holds the ends */
+.pile-next { /* Waiting pages */
+  left: 100%; /* Right of the book */
+  transform-origin: left; /* Shrinks toward the book */
 } /* End of: Waiting pages */
-.pile-bottom { /* Flipped pages */
-  top: 100%; /* Below the book */
-  transform-origin: top; /* Grows from the book */
-  animation-name: grow; /* Gets thicker */
-  animation-timing-function: linear; /* Evenly */
-  animation-fill-mode: both; /* Holds the ends */
-} /* End of: Flipped pages */
-@keyframes shrink { /* Waiting pile */
-  from { /* Full */
-    transform: scaleY(1); /* All pages here */
-  } /* End of: Full */
-  to { /* Empty */
-    transform: scaleY(0.07); /* Almost none left */
-  } /* End of: Empty */
-} /* End of shrink */
-@keyframes grow { /* Flipped pile */
-  from { /* Empty */
-    transform: scaleY(0.07); /* Almost none yet */
-  } /* End of: Empty */
-  to { /* Full */
-    transform: scaleY(1); /* All pages here */
-  } /* End of: Full */
-} /* End of grow */
-.plain { /* Simple list, hidden normally */
-  display: none; /* Only used as a fallback */
-  list-style: none; /* No bullets */
-} /* End of: Simple list, hidden normally */
-.plain li { /* Fallback photo */
-  max-width: 960px; /* Not too wide */
-  margin: 0 auto 1rem; /* Space between */
-} /* End of: Fallback photo */
-.plain img { /* Fallback size */
-  height: auto; /* Keep shape */
-} /* End of: Fallback size */
+.pick { /* Hidden radio buttons */
+  position: absolute; /* Out of the layout */
+  opacity: 0; /* Invisible but keyboard reachable */
+} /* End of: Hidden radio buttons */
+#p1:checked ~ .book .pile-next { /* Waiting stack on photo 1 */
+  transform: scaleX(1.000); /* Gets thinner */
+} /* End of: Waiting stack on photo 1 */
+#p1:checked ~ .book .t1 { /* Tap zones for photo 1 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 1 */
+#p1:focus-visible ~ .book { /* Keyboard focus on photo 1 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 1 */
+#p2:checked ~ .book .pile-next { /* Waiting stack on photo 2 */
+  transform: scaleX(0.909); /* Gets thinner */
+} /* End of: Waiting stack on photo 2 */
+#p2:checked ~ .book .t2 { /* Tap zones for photo 2 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 2 */
+#p2:focus-visible ~ .book { /* Keyboard focus on photo 2 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 2 */
+#p3:checked ~ .book .pile-next { /* Waiting stack on photo 3 */
+  transform: scaleX(0.818); /* Gets thinner */
+} /* End of: Waiting stack on photo 3 */
+#p3:checked ~ .book .t3 { /* Tap zones for photo 3 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 3 */
+#p3:focus-visible ~ .book { /* Keyboard focus on photo 3 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 3 */
+#p4:checked ~ .book .pile-next { /* Waiting stack on photo 4 */
+  transform: scaleX(0.727); /* Gets thinner */
+} /* End of: Waiting stack on photo 4 */
+#p4:checked ~ .book .t4 { /* Tap zones for photo 4 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 4 */
+#p4:focus-visible ~ .book { /* Keyboard focus on photo 4 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 4 */
+#p5:checked ~ .book .pile-next { /* Waiting stack on photo 5 */
+  transform: scaleX(0.636); /* Gets thinner */
+} /* End of: Waiting stack on photo 5 */
+#p5:checked ~ .book .t5 { /* Tap zones for photo 5 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 5 */
+#p5:focus-visible ~ .book { /* Keyboard focus on photo 5 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 5 */
+#p6:checked ~ .book .pile-next { /* Waiting stack on photo 6 */
+  transform: scaleX(0.545); /* Gets thinner */
+} /* End of: Waiting stack on photo 6 */
+#p6:checked ~ .book .t6 { /* Tap zones for photo 6 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 6 */
+#p6:focus-visible ~ .book { /* Keyboard focus on photo 6 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 6 */
+#p7:checked ~ .book .pile-next { /* Waiting stack on photo 7 */
+  transform: scaleX(0.455); /* Gets thinner */
+} /* End of: Waiting stack on photo 7 */
+#p7:checked ~ .book .t7 { /* Tap zones for photo 7 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 7 */
+#p7:focus-visible ~ .book { /* Keyboard focus on photo 7 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 7 */
+#p8:checked ~ .book .pile-next { /* Waiting stack on photo 8 */
+  transform: scaleX(0.364); /* Gets thinner */
+} /* End of: Waiting stack on photo 8 */
+#p8:checked ~ .book .t8 { /* Tap zones for photo 8 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 8 */
+#p8:focus-visible ~ .book { /* Keyboard focus on photo 8 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 8 */
+#p9:checked ~ .book .pile-next { /* Waiting stack on photo 9 */
+  transform: scaleX(0.273); /* Gets thinner */
+} /* End of: Waiting stack on photo 9 */
+#p9:checked ~ .book .t9 { /* Tap zones for photo 9 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 9 */
+#p9:focus-visible ~ .book { /* Keyboard focus on photo 9 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 9 */
+#p10:checked ~ .book .pile-next { /* Waiting stack on photo 10 */
+  transform: scaleX(0.182); /* Gets thinner */
+} /* End of: Waiting stack on photo 10 */
+#p10:checked ~ .book .t10 { /* Tap zones for photo 10 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 10 */
+#p10:focus-visible ~ .book { /* Keyboard focus on photo 10 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 10 */
+#p11:checked ~ .book .pile-next { /* Waiting stack on photo 11 */
+  transform: scaleX(0.091); /* Gets thinner */
+} /* End of: Waiting stack on photo 11 */
+#p11:checked ~ .book .t11 { /* Tap zones for photo 11 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 11 */
+#p11:focus-visible ~ .book { /* Keyboard focus on photo 11 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 11 */
+#p12:checked ~ .book .pile-next { /* Waiting stack on photo 12 */
+  transform: scaleX(0.000); /* Gets thinner */
+} /* End of: Waiting stack on photo 12 */
+#p12:checked ~ .book .t12 { /* Tap zones for photo 12 */
+  display: block; /* Only this pair is active */
+} /* End of: Tap zones for photo 12 */
+#p12:focus-visible ~ .book { /* Keyboard focus on photo 12 */
+  outline: 3px solid #d9a441; /* Show where focus is */
+  outline-offset: 40px; /* Outside the page stacks */
+} /* End of: Keyboard focus on photo 12 */
+.tap { /* Invisible tap zone */
+  display: none; /* Hidden until its photo shows */
+  position: absolute; /* Over the book */
+  top: 0; /* Full height */
+  height: 100%; /* Full height */
+  width: 50%; /* Half the book */
+  z-index: 40; /* Above the pages */
+  cursor: pointer; /* Shows it can be tapped */
+  -webkit-tap-highlight-color: transparent; /* No grey flash on phones */
+  user-select: none; /* Fast taps do not highlight */
+} /* End of: Invisible tap zone */
+.left { /* Left zone */
+  left: 0; /* Left half */
+} /* End of: Left zone */
+.right { /* Right zone */
+  right: 0; /* Right half */
+} /* End of: Right zone */
+.tap span { /* Text for screen readers only */
+  position: absolute; /* Out of the way */
+  opacity: 0; /* Never covers the photo */
+} /* End of: Text for screen readers only */
 .prints { /* Print ordering area */
   max-width: 960px; /* Match the photos */
   margin: 3rem auto 0; /* Centered with space above */
@@ -276,19 +348,8 @@ img { /* All photos */
 footer { /* Bottom note */
   margin-top: 2rem; /* Space above */
 } /* End of: Bottom note */
-@supports not (animation-timeline: view()) { /* Browser cannot do scroll animation */
-  .track { /* Hide the flip book */
-    display: none; /* Not shown */
-  } /* End of: Hide the flip book */
-  .plain { /* Show the list */
-    display: block; /* Shown */
-  } /* End of: Show the list */
-} /* End of: Browser cannot do scroll animation */
 @media (prefers-reduced-motion: reduce) { /* Motion turned off */
-  .track { /* Hide the flip book */
-    display: none; /* Not shown */
-  } /* End of: Hide the flip book */
-  .plain { /* Show the list */
-    display: block; /* Shown */
-  } /* End of: Show the list */
-} /* End of: Motion turned off */
+  .flap, .pile { /* No flip animation */
+    transition: none; /* Changes instantly */
+  } /* End of: No flip animation */
+} /* End of reduced motion */

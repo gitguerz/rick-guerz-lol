@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fit the screen width on phones -->
   <meta name="robots" content="noindex"> <!-- Keep the mock-up out of search results -->
   <title>Rick Casey Photography (concept)</title> <!-- Browser tab name -->
-  <link rel="stylesheet" href="styles.css"> <!-- All styling lives in styles.css -->
+  <link rel="stylesheet" href="styles.css?v=6"> <!-- All styling lives in styles.css -->
 </head> <!-- End of head -->
 <body> <!-- Visible page -->
   <header> <!-- Top of the page -->
@@ -23,73 +23,60 @@
     </section> <!-- End of hero -->
     <section class="track" id="gallery" aria-label="Flip book"> <!-- Tall area: scrolling through it flips the pages -->
       <div class="stage"> <!-- Stays on screen while you scroll the tall area -->
-        <p>Scroll to flip</p> <!-- Instruction -->
+        <p>Tap right for next, left for back</p> <!-- Instruction -->
+        <input type="radio" name="photo" class="pick" id="p1" aria-label="Photo 1 of 12" checked> <!-- Picked when photo 1 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p2" aria-label="Photo 2 of 12"> <!-- Picked when photo 2 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p3" aria-label="Photo 3 of 12"> <!-- Picked when photo 3 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p4" aria-label="Photo 4 of 12"> <!-- Picked when photo 4 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p5" aria-label="Photo 5 of 12"> <!-- Picked when photo 5 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p6" aria-label="Photo 6 of 12"> <!-- Picked when photo 6 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p7" aria-label="Photo 7 of 12"> <!-- Picked when photo 7 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p8" aria-label="Photo 8 of 12"> <!-- Picked when photo 8 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p9" aria-label="Photo 9 of 12"> <!-- Picked when photo 9 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p10" aria-label="Photo 10 of 12"> <!-- Picked when photo 10 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p11" aria-label="Photo 11 of 12"> <!-- Picked when photo 11 shows; arrow keys move too -->
+        <input type="radio" name="photo" class="pick" id="p12" aria-label="Photo 12 of 12"> <!-- Picked when photo 12 shows; arrow keys move too -->
         <div class="book"> <!-- The flip book -->
-          <div class="pile pile-top"></div> <!-- Edges of the pages still waiting -->
-          <div class="half top last"><img src="images/photo-12.jpg" width="1600" height="1067" alt=""></div> <!-- Top of the last photo, under all pages -->
-          <div class="half bottom first"><img src="images/photo-01.jpg" width="1600" height="1067" alt=""></div> <!-- Bottom of the first photo, under all pages -->
-          <div class="flap"> <!-- Page 1 -->
-            <div class="half face front"><img src="images/photo-01.jpg" width="1600" height="1067" alt="A winding country road between stone walls and bare trees"></div> <!-- Front: top of photo 1 -->
-            <div class="half face back"><img src="images/photo-02.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 2 -->
-          </div> <!-- End of page 1 -->
-          <div class="flap"> <!-- Page 2 -->
-            <div class="half face front"><img src="images/photo-02.jpg" width="1600" height="1067" alt="An old brick storefront in warm evening light"></div> <!-- Front: top of photo 2 -->
-            <div class="half face back"><img src="images/photo-03.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 3 -->
-          </div> <!-- End of page 2 -->
-          <div class="flap"> <!-- Page 3 -->
-            <div class="half face front"><img src="images/photo-03.jpg" width="1600" height="1067" alt="A wooden dock reaching into calm, misty water"></div> <!-- Front: top of photo 3 -->
-            <div class="half face back"><img src="images/photo-04.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 4 -->
-          </div> <!-- End of page 3 -->
-          <div class="flap"> <!-- Page 4 -->
-            <div class="half face front"><img src="images/photo-04.jpg" width="1600" height="1067" alt="A frost-covered oak leaf on the ground"></div> <!-- Front: top of photo 4 -->
-            <div class="half face back"><img src="images/photo-05.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 5 -->
-          </div> <!-- End of page 4 -->
-          <div class="flap"> <!-- Page 5 -->
-            <div class="half face front"><img src="images/photo-05.jpg" width="1600" height="1067" alt="A steel truss bridge over a river at blue hour"></div> <!-- Front: top of photo 5 -->
-            <div class="half face back"><img src="images/photo-06.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 6 -->
-          </div> <!-- End of page 5 -->
-          <div class="flap"> <!-- Page 6 -->
-            <div class="half face front"><img src="images/photo-06.jpg" width="1600" height="1067" alt="A weathered red barn in a snowy field"></div> <!-- Front: top of photo 6 -->
-            <div class="half face back"><img src="images/photo-07.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 7 -->
-          </div> <!-- End of page 6 -->
-          <div class="flap"> <!-- Page 7 -->
-            <div class="half face front"><img src="images/photo-07.jpg" width="1600" height="1067" alt="A great blue heron wading in shallow water"></div> <!-- Front: top of photo 7 -->
-            <div class="half face back"><img src="images/photo-08.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 8 -->
-          </div> <!-- End of page 7 -->
-          <div class="flap"> <!-- Page 8 -->
-            <div class="half face front"><img src="images/photo-08.jpg" width="1600" height="1067" alt="City street seen through a rainy windshield"></div> <!-- Front: top of photo 8 -->
-            <div class="half face back"><img src="images/photo-09.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 9 -->
-          </div> <!-- End of page 8 -->
-          <div class="flap"> <!-- Page 9 -->
-            <div class="half face front"><img src="images/photo-09.jpg" width="1600" height="1067" alt="Weathered hands holding a vintage film camera"></div> <!-- Front: top of photo 9 -->
-            <div class="half face back"><img src="images/photo-10.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 10 -->
-          </div> <!-- End of page 9 -->
-          <div class="flap"> <!-- Page 10 -->
-            <div class="half face front"><img src="images/photo-10.jpg" width="1600" height="1067" alt="A river winding between wooded hills at sunset"></div> <!-- Front: top of photo 10 -->
-            <div class="half face back"><img src="images/photo-11.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 11 -->
-          </div> <!-- End of page 10 -->
-          <div class="flap"> <!-- Page 11 -->
-            <div class="half face front"><img src="images/photo-11.jpg" width="1600" height="1067" alt="A snowy park bench under a lit streetlamp at night"></div> <!-- Front: top of photo 11 -->
-            <div class="half face back"><img src="images/photo-12.jpg" width="1600" height="1067" alt=""></div> <!-- Back: bottom of photo 12 -->
-          </div> <!-- End of page 11 -->
-          <div class="pile pile-bottom"></div> <!-- Edges of the pages already flipped -->
+          <div class="pile pile-next"></div> <!-- Edges of the pages still waiting, on the right -->
+          <div class="page last"><img src="images/photo-12.jpg" width="1600" height="1067" alt="Small boats moored at a marina on a calm river"></div> <!-- The last photo, under all the pages -->
+          <div class="flap page"><img src="images/photo-01.jpg" width="1600" height="1067" alt="A winding country road between stone walls and bare trees"></div> <!-- Page 1: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-02.jpg" width="1600" height="1067" alt="An old brick storefront in warm evening light"></div> <!-- Page 2: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-03.jpg" width="1600" height="1067" alt="A wooden dock reaching into calm, misty water"></div> <!-- Page 3: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-04.jpg" width="1600" height="1067" alt="A frost-covered oak leaf on the ground"></div> <!-- Page 4: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-05.jpg" width="1600" height="1067" alt="A steel truss bridge over a river at blue hour"></div> <!-- Page 5: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-06.jpg" width="1600" height="1067" alt="A weathered red barn in a snowy field"></div> <!-- Page 6: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-07.jpg" width="1600" height="1067" alt="A great blue heron wading in shallow water"></div> <!-- Page 7: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-08.jpg" width="1600" height="1067" alt="City street seen through a rainy windshield"></div> <!-- Page 8: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-09.jpg" width="1600" height="1067" alt="Weathered hands holding a vintage film camera"></div> <!-- Page 9: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-10.jpg" width="1600" height="1067" alt="A river winding between wooded hills at sunset"></div> <!-- Page 10: a whole photo that turns right to left -->
+          <div class="flap page"><img src="images/photo-11.jpg" width="1600" height="1067" alt="A snowy park bench under a lit streetlamp at night"></div> <!-- Page 11: a whole photo that turns right to left -->
+          <label class="tap left t1" for="p12"><span>Back</span></label> <!-- Left half on photo 1: go back -->
+          <label class="tap right t1" for="p2"><span>Next</span></label> <!-- Right half on photo 1: go forward -->
+          <label class="tap left t2" for="p1"><span>Back</span></label> <!-- Left half on photo 2: go back -->
+          <label class="tap right t2" for="p3"><span>Next</span></label> <!-- Right half on photo 2: go forward -->
+          <label class="tap left t3" for="p2"><span>Back</span></label> <!-- Left half on photo 3: go back -->
+          <label class="tap right t3" for="p4"><span>Next</span></label> <!-- Right half on photo 3: go forward -->
+          <label class="tap left t4" for="p3"><span>Back</span></label> <!-- Left half on photo 4: go back -->
+          <label class="tap right t4" for="p5"><span>Next</span></label> <!-- Right half on photo 4: go forward -->
+          <label class="tap left t5" for="p4"><span>Back</span></label> <!-- Left half on photo 5: go back -->
+          <label class="tap right t5" for="p6"><span>Next</span></label> <!-- Right half on photo 5: go forward -->
+          <label class="tap left t6" for="p5"><span>Back</span></label> <!-- Left half on photo 6: go back -->
+          <label class="tap right t6" for="p7"><span>Next</span></label> <!-- Right half on photo 6: go forward -->
+          <label class="tap left t7" for="p6"><span>Back</span></label> <!-- Left half on photo 7: go back -->
+          <label class="tap right t7" for="p8"><span>Next</span></label> <!-- Right half on photo 7: go forward -->
+          <label class="tap left t8" for="p7"><span>Back</span></label> <!-- Left half on photo 8: go back -->
+          <label class="tap right t8" for="p9"><span>Next</span></label> <!-- Right half on photo 8: go forward -->
+          <label class="tap left t9" for="p8"><span>Back</span></label> <!-- Left half on photo 9: go back -->
+          <label class="tap right t9" for="p10"><span>Next</span></label> <!-- Right half on photo 9: go forward -->
+          <label class="tap left t10" for="p9"><span>Back</span></label> <!-- Left half on photo 10: go back -->
+          <label class="tap right t10" for="p11"><span>Next</span></label> <!-- Right half on photo 10: go forward -->
+          <label class="tap left t11" for="p10"><span>Back</span></label> <!-- Left half on photo 11: go back -->
+          <label class="tap right t11" for="p12"><span>Next</span></label> <!-- Right half on photo 11: go forward -->
+          <label class="tap left t12" for="p11"><span>Back</span></label> <!-- Left half on photo 12: go back -->
+          <label class="tap right t12" for="p1"><span>Next</span></label> <!-- Right half on photo 12: go forward -->
         </div> <!-- End of book -->
       </div> <!-- End of stage -->
     </section> <!-- End of flip book area -->
-    <ul class="plain"> <!-- Simple list for browsers without scroll animation, or with motion turned off -->
-      <li><img src="images/photo-01.jpg" width="1600" height="1067" alt="A winding country road between stone walls and bare trees" loading="lazy"></li> <!-- Photo 1 -->
-      <li><img src="images/photo-02.jpg" width="1600" height="1067" alt="An old brick storefront in warm evening light" loading="lazy"></li> <!-- Photo 2 -->
-      <li><img src="images/photo-03.jpg" width="1600" height="1067" alt="A wooden dock reaching into calm, misty water" loading="lazy"></li> <!-- Photo 3 -->
-      <li><img src="images/photo-04.jpg" width="1600" height="1067" alt="A frost-covered oak leaf on the ground" loading="lazy"></li> <!-- Photo 4 -->
-      <li><img src="images/photo-05.jpg" width="1600" height="1067" alt="A steel truss bridge over a river at blue hour" loading="lazy"></li> <!-- Photo 5 -->
-      <li><img src="images/photo-06.jpg" width="1600" height="1067" alt="A weathered red barn in a snowy field" loading="lazy"></li> <!-- Photo 6 -->
-      <li><img src="images/photo-07.jpg" width="1600" height="1067" alt="A great blue heron wading in shallow water" loading="lazy"></li> <!-- Photo 7 -->
-      <li><img src="images/photo-08.jpg" width="1600" height="1067" alt="City street seen through a rainy windshield" loading="lazy"></li> <!-- Photo 8 -->
-      <li><img src="images/photo-09.jpg" width="1600" height="1067" alt="Weathered hands holding a vintage film camera" loading="lazy"></li> <!-- Photo 9 -->
-      <li><img src="images/photo-10.jpg" width="1600" height="1067" alt="A river winding between wooded hills at sunset" loading="lazy"></li> <!-- Photo 10 -->
-      <li><img src="images/photo-11.jpg" width="1600" height="1067" alt="A snowy park bench under a lit streetlamp at night" loading="lazy"></li> <!-- Photo 11 -->
-      <li><img src="images/photo-12.jpg" width="1600" height="1067" alt="Small boats moored at a marina on a calm river" loading="lazy"></li> <!-- Photo 12 -->
-    </ul> <!-- End of simple list -->
     <section class="prints" aria-labelledby="prints-title"> <!-- Where visitors ask for prints -->
       <h2 id="prints-title">Order prints</h2> <!-- Section heading -->
       <p>Pick a photo. Available in 8×10, 11×14 and 16×20. Email for pricing.</p> <!-- Sizes are placeholders until Rick decides -->
