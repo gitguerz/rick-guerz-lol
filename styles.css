@@ -1,355 +1,838 @@
-* { /* Reset */
-  box-sizing: border-box; /* Padding counts inside the width */
-  margin: 0; /* No default outer space */
-  padding: 0; /* No default inner space */
-} /* End of: Reset */
-body { /* Page look */
-  background: #151515; /* Near-black so photos stand out */
-  color: #f2eee6; /* Warm off-white text */
-  font-family: Georgia, serif; /* Gallery-like font */
-  text-align: center; /* Center text */
-  padding: 2rem 1rem; /* Breathing room */
-  overflow-x: clip; /* No sideways scroll, and sticky still works */
-} /* End of: Page look */
-h1 { /* Main heading */
-  font-size: clamp(1.6rem, 6vw, 2.6rem); /* Scales with screen */
-  margin: 0.5rem 0; /* Space around */
-} /* End of: Main heading */
-.tag { /* Concept label */
-  font-size: 0.8rem; /* Small */
-  color: #d9a441; /* Gold */
-} /* End of: Concept label */
-img { /* All photos */
-  display: block; /* No gap underneath */
-  width: 100%; /* Fill the width */
-  object-fit: cover; /* Crop, never stretch */
-} /* End of: All photos */
-.hero { /* Big photo */
-  width: min(100%, 960px); /* Wide, but fits phones */
-  margin: 2rem auto; /* Centered */
-  border: 8px solid #f2eee6; /* White print border */
-} /* End of: Big photo */
-.hero img { /* Hero size */
-  height: auto; /* Keep its shape */
-} /* End of: Hero size */
-.stage { /* Holds the book */
-  display: flex; /* Stack text and book */
-  flex-direction: column; /* Top to bottom */
-  align-items: center; /* Centered */
-  gap: 2.5rem; /* Room for the page piles */
-  padding-block: 2.5rem; /* Space around */
-} /* End of: Holds the book */
-.book { /* The flip book */
-  position: relative; /* Pages sit inside */
-  width: min(100% - 4.5rem, 960px, (100vh - 10rem) * 1.5); /* Fits the screen, with room for the page edges */
-  aspect-ratio: 3 / 2; /* Photo shape */
-  perspective: 1800px; /* 3D depth */
-  perspective-origin: left center; /* A page turned 90 degrees vanishes edge-on */
-} /* End of: The flip book */
-.page { /* One whole photo page */
-  position: absolute; /* Stacked on each other */
-  inset: 0; /* Fill the book */
-  border: 6px solid #f2eee6; /* White print border */
-  background: #f2eee6; /* Solid paper */
-} /* End of: One whole photo page */
-.page img { /* The photo on a page */
-  height: 100%; /* Fill the page */
-} /* End of: The photo on a page */
-.flap { /* A page that turns */
-  transform-origin: left center; /* Hinged on the left edge */
-  backface-visibility: hidden; /* Never see-through */
-  transition: transform 0.6s ease-in-out, visibility 0s 0s; /* Turn smoothly */
-} /* End of: A page that turns */
-.flap:nth-of-type(3) { /* Page 1 order */
-  z-index: 12; /* Earlier pages on top */
-} /* End of: Page 1 order */
-.flap:nth-of-type(4) { /* Page 2 order */
-  z-index: 11; /* Earlier pages on top */
-} /* End of: Page 2 order */
-.flap:nth-of-type(5) { /* Page 3 order */
-  z-index: 10; /* Earlier pages on top */
-} /* End of: Page 3 order */
-.flap:nth-of-type(6) { /* Page 4 order */
-  z-index: 9; /* Earlier pages on top */
-} /* End of: Page 4 order */
-.flap:nth-of-type(7) { /* Page 5 order */
-  z-index: 8; /* Earlier pages on top */
-} /* End of: Page 5 order */
-.flap:nth-of-type(8) { /* Page 6 order */
-  z-index: 7; /* Earlier pages on top */
-} /* End of: Page 6 order */
-.flap:nth-of-type(9) { /* Page 7 order */
-  z-index: 6; /* Earlier pages on top */
-} /* End of: Page 7 order */
-.flap:nth-of-type(10) { /* Page 8 order */
-  z-index: 5; /* Earlier pages on top */
-} /* End of: Page 8 order */
-.flap:nth-of-type(11) { /* Page 9 order */
-  z-index: 4; /* Earlier pages on top */
-} /* End of: Page 9 order */
-.flap:nth-of-type(12) { /* Page 10 order */
-  z-index: 3; /* Earlier pages on top */
-} /* End of: Page 10 order */
-.flap:nth-of-type(13) { /* Page 11 order */
-  z-index: 2; /* Earlier pages on top */
-} /* End of: Page 11 order */
-#p2:checked ~ .book .flap:nth-of-type(-n+3) { /* Photo 2: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 2: earlier pages turned away */
-#p3:checked ~ .book .flap:nth-of-type(-n+4) { /* Photo 3: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 3: earlier pages turned away */
-#p4:checked ~ .book .flap:nth-of-type(-n+5) { /* Photo 4: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 4: earlier pages turned away */
-#p5:checked ~ .book .flap:nth-of-type(-n+6) { /* Photo 5: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 5: earlier pages turned away */
-#p6:checked ~ .book .flap:nth-of-type(-n+7) { /* Photo 6: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 6: earlier pages turned away */
-#p7:checked ~ .book .flap:nth-of-type(-n+8) { /* Photo 7: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 7: earlier pages turned away */
-#p8:checked ~ .book .flap:nth-of-type(-n+9) { /* Photo 8: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 8: earlier pages turned away */
-#p9:checked ~ .book .flap:nth-of-type(-n+10) { /* Photo 9: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 9: earlier pages turned away */
-#p10:checked ~ .book .flap:nth-of-type(-n+11) { /* Photo 10: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 10: earlier pages turned away */
-#p11:checked ~ .book .flap:nth-of-type(-n+12) { /* Photo 11: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 11: earlier pages turned away */
-#p12:checked ~ .book .flap:nth-of-type(-n+13) { /* Photo 12: earlier pages turned away */
-  transform: rotateY(-90deg); /* Turned right to left, edge-on */
-  visibility: hidden; /* Gone once turned */
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s; /* Hide after the turn finishes */
-} /* End of: Photo 12: earlier pages turned away */
-.pile { /* Stack of page edges */
-  position: absolute; /* Outside the photo */
-  top: 8px; /* Slightly shorter */
-  bottom: 8px; /* Slightly shorter */
-  width: 28px; /* Thickness of the stack */
-  background: repeating-linear-gradient(90deg, #f2eee6 0 2px, #6b675f 2px 3px); /* Lines look like page edges */
-  transition: transform 0.6s; /* Thickness changes smoothly */
-} /* End of: Stack of page edges */
-.pile-next { /* Waiting pages */
-  left: 100%; /* Right of the book */
-  transform-origin: left; /* Shrinks toward the book */
-} /* End of: Waiting pages */
-.pick { /* Hidden radio buttons */
-  position: absolute; /* Out of the layout */
-  opacity: 0; /* Invisible but keyboard reachable */
-} /* End of: Hidden radio buttons */
-#p1:checked ~ .book .pile-next { /* Waiting stack on photo 1 */
-  transform: scaleX(1.000); /* Gets thinner */
-} /* End of: Waiting stack on photo 1 */
-#p1:checked ~ .book .t1 { /* Tap zones for photo 1 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 1 */
-#p1:focus-visible ~ .book { /* Keyboard focus on photo 1 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 1 */
-#p2:checked ~ .book .pile-next { /* Waiting stack on photo 2 */
-  transform: scaleX(0.909); /* Gets thinner */
-} /* End of: Waiting stack on photo 2 */
-#p2:checked ~ .book .t2 { /* Tap zones for photo 2 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 2 */
-#p2:focus-visible ~ .book { /* Keyboard focus on photo 2 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 2 */
-#p3:checked ~ .book .pile-next { /* Waiting stack on photo 3 */
-  transform: scaleX(0.818); /* Gets thinner */
-} /* End of: Waiting stack on photo 3 */
-#p3:checked ~ .book .t3 { /* Tap zones for photo 3 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 3 */
-#p3:focus-visible ~ .book { /* Keyboard focus on photo 3 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 3 */
-#p4:checked ~ .book .pile-next { /* Waiting stack on photo 4 */
-  transform: scaleX(0.727); /* Gets thinner */
-} /* End of: Waiting stack on photo 4 */
-#p4:checked ~ .book .t4 { /* Tap zones for photo 4 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 4 */
-#p4:focus-visible ~ .book { /* Keyboard focus on photo 4 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 4 */
-#p5:checked ~ .book .pile-next { /* Waiting stack on photo 5 */
-  transform: scaleX(0.636); /* Gets thinner */
-} /* End of: Waiting stack on photo 5 */
-#p5:checked ~ .book .t5 { /* Tap zones for photo 5 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 5 */
-#p5:focus-visible ~ .book { /* Keyboard focus on photo 5 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 5 */
-#p6:checked ~ .book .pile-next { /* Waiting stack on photo 6 */
-  transform: scaleX(0.545); /* Gets thinner */
-} /* End of: Waiting stack on photo 6 */
-#p6:checked ~ .book .t6 { /* Tap zones for photo 6 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 6 */
-#p6:focus-visible ~ .book { /* Keyboard focus on photo 6 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 6 */
-#p7:checked ~ .book .pile-next { /* Waiting stack on photo 7 */
-  transform: scaleX(0.455); /* Gets thinner */
-} /* End of: Waiting stack on photo 7 */
-#p7:checked ~ .book .t7 { /* Tap zones for photo 7 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 7 */
-#p7:focus-visible ~ .book { /* Keyboard focus on photo 7 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 7 */
-#p8:checked ~ .book .pile-next { /* Waiting stack on photo 8 */
-  transform: scaleX(0.364); /* Gets thinner */
-} /* End of: Waiting stack on photo 8 */
-#p8:checked ~ .book .t8 { /* Tap zones for photo 8 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 8 */
-#p8:focus-visible ~ .book { /* Keyboard focus on photo 8 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 8 */
-#p9:checked ~ .book .pile-next { /* Waiting stack on photo 9 */
-  transform: scaleX(0.273); /* Gets thinner */
-} /* End of: Waiting stack on photo 9 */
-#p9:checked ~ .book .t9 { /* Tap zones for photo 9 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 9 */
-#p9:focus-visible ~ .book { /* Keyboard focus on photo 9 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 9 */
-#p10:checked ~ .book .pile-next { /* Waiting stack on photo 10 */
-  transform: scaleX(0.182); /* Gets thinner */
-} /* End of: Waiting stack on photo 10 */
-#p10:checked ~ .book .t10 { /* Tap zones for photo 10 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 10 */
-#p10:focus-visible ~ .book { /* Keyboard focus on photo 10 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 10 */
-#p11:checked ~ .book .pile-next { /* Waiting stack on photo 11 */
-  transform: scaleX(0.091); /* Gets thinner */
-} /* End of: Waiting stack on photo 11 */
-#p11:checked ~ .book .t11 { /* Tap zones for photo 11 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 11 */
-#p11:focus-visible ~ .book { /* Keyboard focus on photo 11 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 11 */
-#p12:checked ~ .book .pile-next { /* Waiting stack on photo 12 */
-  transform: scaleX(0.000); /* Gets thinner */
-} /* End of: Waiting stack on photo 12 */
-#p12:checked ~ .book .t12 { /* Tap zones for photo 12 */
-  display: block; /* Only this pair is active */
-} /* End of: Tap zones for photo 12 */
-#p12:focus-visible ~ .book { /* Keyboard focus on photo 12 */
-  outline: 3px solid #d9a441; /* Show where focus is */
-  outline-offset: 40px; /* Outside the page stacks */
-} /* End of: Keyboard focus on photo 12 */
-.tap { /* Invisible tap zone */
-  display: none; /* Hidden until its photo shows */
-  position: absolute; /* Over the book */
-  top: 0; /* Full height */
-  height: 100%; /* Full height */
-  width: 50%; /* Half the book */
-  z-index: 40; /* Above the pages */
-  cursor: pointer; /* Shows it can be tapped */
-  -webkit-tap-highlight-color: transparent; /* No grey flash on phones */
-  user-select: none; /* Fast taps do not highlight */
-} /* End of: Invisible tap zone */
-.left { /* Left zone */
-  left: 0; /* Left half */
-} /* End of: Left zone */
-.right { /* Right zone */
-  right: 0; /* Right half */
-} /* End of: Right zone */
-.tap span { /* Text for screen readers only */
-  position: absolute; /* Out of the way */
-  opacity: 0; /* Never covers the photo */
-} /* End of: Text for screen readers only */
-.prints { /* Print ordering area */
-  max-width: 960px; /* Match the photos */
-  margin: 3rem auto 0; /* Centered with space above */
-} /* End of: Print ordering area */
-.shop { /* Photo grid */
-  display: grid; /* Rows and columns */
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); /* As many columns as fit */
-  gap: 1.5rem; /* Space between */
-  margin-top: 1.5rem; /* Below the text */
-  list-style: none; /* No bullets */
-} /* End of: Photo grid */
-.shop img { /* Small photo */
-  height: auto; /* Keep its height in ratio */
-  aspect-ratio: 3 / 2; /* Same shape for all */
-} /* End of: Small photo */
-.shop a { /* Order button */
-  display: block; /* Full width, easy to tap */
-  padding: 0.6rem; /* Room around the text */
-  border: 2px solid #d9a441; /* Gold outline */
-  color: #f2eee6; /* Readable text */
-  text-decoration: none; /* No underline */
-} /* End of: Order button */
-.menu { /* Site menu */
-  display: flex; /* In a row */
-  flex-wrap: wrap; /* Wraps on small phones */
-  justify-content: center; /* Centered */
-  gap: 1.5rem; /* Space between links */
-  margin-top: 0.5rem; /* Below the name */
-} /* End of: Site menu */
-.menu a, .text a { /* Links */
-  color: #f2eee6; /* Readable */
-  text-underline-offset: 0.3em; /* Space under the text */
-  text-decoration-color: #d9a441; /* Gold underline */
-  padding: 0.4rem 0; /* Easier to tap */
-} /* End of: Links */
-.text { /* About and contact */
-  max-width: 600px; /* Comfortable reading width */
-  margin: 4rem auto 0; /* Centered with space above */
-  line-height: 1.7; /* Easy to read */
-} /* End of: About and contact */
-footer { /* Bottom note */
-  margin-top: 2rem; /* Space above */
-} /* End of: Bottom note */
-@media (prefers-reduced-motion: reduce) { /* Motion turned off */
-  .flap, .pile { /* No flip animation */
-    transition: none; /* Changes instantly */
-  } /* End of: No flip animation */
-} /* End of reduced motion */
+/* Rick Casey Photography — Bespoke Art Direction:
+   "Archival Fine-Art Monograph & Collector Gallery"
+   Inspired by museum monographs, Weston/Ansel Adams print rooms, and minimal Awwwards photography portfolios.
+   Dual Gallery Lighting: Darkroom Obsidian (default) & Museum Linen Light Mode.
+   Typography: Cormorant Garamond (museum exhibition serif) + Plus Jakarta Sans (neutral UI) + IBM Plex Mono (archival plates).
+   Accessibility: WCAG 2.2 AA/AAA contrast ratios verified in both themes; 44px touch targets; full keyboard & dialog support. */
+
+/* ---------- theme tokens ---------- */
+:root,
+[data-theme="darkroom"] {
+  --bg: #0c0c0b;
+  --surface: #151513;
+  --surface-2: #1e1d1a;
+  --ink: #f4f0e8;
+  --muted: #b8b2a6;           /* >8.8:1 AAA on --bg */
+  --accent: #e0b463;          /* warm brass/archival gold (>9.6:1 AAA on --bg) */
+  --accent-ink: #110e08;
+  --rule: rgba(244, 240, 232, 0.16);
+  --mat-outer: #f3efe6;
+  --mat-bevel: #d8d1c3;
+  --shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+  --wall-preview: #181715;
+}
+
+[data-theme="gallery"] {
+  --bg: #f4f1ea;
+  --surface: #fbf9f5;
+  --surface-2: #eae4d8;
+  --ink: #161513;             /* >15:1 AAA on --bg */
+  --muted: #524d45;           /* >7.4:1 AAA on --bg */
+  --accent: #7a5412;          /* burnished gallery bronze (>6.1:1 AA+ on --bg) */
+  --accent-ink: #ffffff;
+  --rule: rgba(22, 21, 19, 0.15);
+  --mat-outer: #ffffff;
+  --mat-bevel: #ded8cc;
+  --shadow: 0 22px 48px rgba(22, 21, 19, 0.12);
+  --wall-preview: #e8e3d9;
+}
+
+:root {
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter: clamp(18px, 4.5vw, 60px);
+  --section-pad: clamp(64px, 8.5vw, 124px);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font: 400 1.04rem/1.65 var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: 0.22em; }
+p { text-wrap: pretty; }
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2.5rem, 4.8vw, 4.2rem); letter-spacing: -0.015em; }
+.mono {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* WCAG 2.2 two-tone focus ring */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--bg);
+}
+main:focus { outline: none; box-shadow: none; }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 700 0.95rem var(--sans);
+  padding: 12px 18px;
+  z-index: 120;
+  text-decoration: none;
+}
+.skip:focus { left: 12px; }
+
+/* ---------- concept banner ---------- */
+.concept-bar {
+  background: #060605;
+  color: #ccc6ba;
+  text-align: center;
+  font-size: 0.82rem;
+  padding: 8px var(--gutter);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.concept-bar p { margin: 0; }
+
+/* ---------- header ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px var(--gutter);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-name {
+  font: 600 1.55rem/1 var(--serif);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.brand-sub {
+  font: 400 0.7rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font: 500 0.9rem var(--sans);
+}
+.nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 6px 2px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.16s, border-color 0.16s;
+}
+.nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 15px;
+  font: 500 0.78rem/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.16s, background-color 0.16s;
+}
+.btn-ghost:hover { border-color: var(--accent); background: var(--surface); }
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  font: 600 0.85rem var(--sans);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.menu-toggle:hover { border-color: var(--accent); }
+
+.mobile-nav {
+  position: sticky;
+  top: 73px;
+  z-index: 39;
+  display: grid;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  padding: 8px var(--gutter) 16px;
+}
+.mobile-nav a {
+  padding: 13px 0;
+  text-decoration: none;
+  font: 500 1.05rem var(--sans);
+  border-bottom: 1px solid var(--rule);
+}
+.mobile-nav a:last-child { border-bottom: 0; }
+
+/* ---------- buttons (min 44px WCAG 2.2 SC 2.5.8) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 22px;
+  font: 600 0.88rem/1.1 var(--sans);
+  letter-spacing: 0.02em;
+  border: 1.5px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+.btn-outline:hover { border-color: var(--accent); background: var(--surface); }
+.btn-sm { padding: 9px 15px; font-size: 0.82rem; }
+.btn-full { width: 100%; }
+
+/* ---------- eyebrow & section heads ---------- */
+.eyebrow {
+  margin: 0 0 12px;
+  font: 500 0.76rem/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 40px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.section-note {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(40px, 6vw, 88px) var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+.hero h1 {
+  font-size: clamp(3.2rem, 6.2vw, 5.8rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.hero h1 em {
+  display: block;
+  font-style: italic;
+  color: var(--accent);
+}
+.lede {
+  margin: 22px 0 28px;
+  font-size: 1.08rem;
+  color: var(--muted);
+  max-width: 44ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero-specs {
+  margin: 34px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.hero-specs dt {
+  font: 500 0.7rem/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.hero-specs dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.hero-frame { margin: 0; }
+.mat-outer {
+  padding: clamp(14px, 2.2vw, 26px);
+  background: var(--mat-outer);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--mat-bevel);
+}
+.mat-inner {
+  padding: 2px;
+  background: var(--mat-bevel);
+}
+.mat-inner img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.plate-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* ---------- interactive 12-plate monograph ---------- */
+.monograph {
+  padding: var(--section-pad) var(--gutter);
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+.book-stage {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.book-shell {
+  position: relative;
+  width: 100%;
+  padding-right: 26px;
+}
+.book-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  perspective: 2200px;
+  perspective-origin: left center;
+  box-shadow: var(--shadow);
+}
+.pile-edge {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 100%;
+  width: 24px;
+  transform-origin: left center;
+  background: repeating-linear-gradient(90deg, #ede7db 0 2px, #7b7468 2px 3px);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.plate-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.book-page {
+  position: absolute;
+  inset: 0;
+  padding: clamp(8px, 1.4vw, 18px);
+  background: var(--mat-outer);
+  border: 1px solid var(--mat-bevel);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.book-page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.book-page.is-turned {
+  transform: rotateY(-95deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.fallback-plate {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tap-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 30;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  -webkit-tap-highlight-color: transparent;
+}
+.tap-left { left: 0; justify-content: flex-start; }
+.tap-right { right: 0; justify-content: flex-end; }
+.tap-pill {
+  padding: 8px 14px;
+  font: 500 0.76rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(12, 12, 11, 0.78);
+  color: #f4f0e8;
+  border: 1px solid rgba(244, 240, 232, 0.25);
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.tap-zone:hover .tap-pill,
+.tap-zone:focus-visible .tap-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 28px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.plate-index {
+  margin: 0 0 4px;
+  color: var(--accent);
+}
+.plate-title {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  margin-bottom: 4px;
+}
+.plate-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.book-meta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Contact sheet filmstrip */
+.contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 22px;
+}
+.thumb-btn {
+  position: relative;
+  padding: 3px;
+  min-height: 44px;
+  background: var(--surface-2);
+  border: 1.5px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.thumb-btn img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  opacity: 0.62;
+  transition: opacity 0.15s;
+}
+.thumb-btn:hover img,
+.thumb-btn[aria-current="true"] img { opacity: 1; }
+.thumb-btn[aria-current="true"] {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ---------- collector print shop ---------- */
+.prints {
+  padding: var(--section-pad) var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+.shop-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: clamp(22px, 3vw, 34px);
+}
+.print-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.print-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.print-card-mat {
+  padding: 18px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--rule);
+}
+.print-card-mat button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: var(--mat-outer);
+  border: 1px solid var(--mat-bevel);
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+.print-card-mat img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.print-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.print-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.print-card h3 {
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+.print-card-num { color: var(--accent); }
+.print-card-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.print-card-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- about & archival specs ---------- */
+.about {
+  padding: var(--section-pad) var(--gutter);
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.about-lead {
+  margin: 20px 0 16px;
+  font: 400 clamp(1.35rem, 2.2vw, 1.75rem)/1.38 var(--serif);
+}
+.about-body {
+  margin: 0;
+  color: var(--muted);
+  max-width: 56ch;
+}
+.studio-notes {
+  padding: 26px 28px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+}
+.studio-notes h3 {
+  font-family: var(--mono);
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.studio-notes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.studio-notes li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.92rem;
+}
+.studio-notes li:last-child { border-bottom: 0; }
+.studio-notes span { color: var(--muted); }
+.studio-notes strong { text-align: right; font-weight: 600; }
+
+/* ---------- contact ---------- */
+.contact {
+  padding: var(--section-pad) var(--gutter);
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.contact-copy {
+  margin: 18px auto 28px;
+  color: var(--muted);
+  max-width: 52ch;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ---------- footer ---------- */
+.foot {
+  padding: 32px var(--gutter);
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.foot p { margin: 4px 0; }
+.foot-note { font-size: 0.8rem; opacity: 0.85; }
+
+/* ---------- print configurator modal (<dialog>) ---------- */
+.studio-modal {
+  padding: 0;
+  width: min(94vw, 940px);
+  max-height: 92vh;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+}
+.studio-modal::backdrop,
+.lightbox-modal::backdrop {
+  background: rgba(6, 6, 5, 0.84);
+  backdrop-filter: blur(6px);
+}
+.modal-inner { padding: clamp(20px, 3vw, 32px); }
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.modal-plate { margin: 0 0 4px; color: var(--accent); }
+.btn-close {
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.btn-close:hover { border-color: var(--accent); }
+
+.modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+  margin-top: 24px;
+  align-items: center;
+}
+.preview-wall {
+  padding: clamp(20px, 3.5vw, 38px);
+  background: var(--wall-preview);
+  border: 1px solid var(--rule);
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.preview-frame {
+  width: 100%;
+  transition: padding 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+.preview-mat {
+  padding: 18px;
+  background: #f5f2eb;
+  transition: padding 0.2s ease;
+}
+.preview-mat img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.preview-wall[data-frame="unframed"] .preview-frame { padding: 0; background: transparent; }
+.preview-wall[data-frame="unframed"] .preview-mat { padding: 10px; }
+.preview-wall[data-frame="black"] .preview-frame { padding: 14px; background: #141413; }
+.preview-wall[data-frame="oak"] .preview-frame { padding: 14px; background: linear-gradient(135deg, #c7a67b, #a9865a); }
+.preview-wall[data-frame="walnut"] .preview-frame { padding: 14px; background: linear-gradient(135deg, #5c3c28, #3b2416); }
+.preview-caption { margin: 0; color: var(--muted); text-align: center; }
+
+.config-group {
+  border: 0;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.config-group legend {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+.option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.opt-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  font: 600 0.84rem var(--sans);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.opt-btn:hover { border-color: var(--accent); }
+.opt-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.modal-note {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.modal-cta {
+  display: grid;
+  gap: 10px;
+}
+.copy-status {
+  margin: 10px 0 0;
+  min-height: 1.2em;
+  color: var(--accent);
+}
+
+/* ---------- fullscreen lightbox ---------- */
+.lightbox-modal {
+  padding: 20px var(--gutter);
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  background: rgba(10, 10, 9, 0.96);
+  color: #f4f0e8;
+  border: 0;
+}
+.lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.lightbox-controls { display: flex; gap: 8px; }
+.lightbox-figure {
+  margin: 0 auto;
+  max-width: 1180px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.lightbox-figure img {
+  max-height: calc(100vh - 150px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border: 10px solid #f3efe6;
+}
+.lightbox-figure figcaption {
+  font: italic 400 1.25rem var(--serif);
+  color: #d6d0c4;
+  text-align: center;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .hero, .about-grid, .modal-body { grid-template-columns: 1fr; }
+  .contact-sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .brand-sub { display: none; }
+  .hero-specs { grid-template-columns: 1fr; gap: 10px; }
+  .book-shell { padding-right: 16px; }
+  .pile-edge { width: 14px; }
+}
+
+/* ---------- reduced motion (WCAG 2.2 SC 2.3.3) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

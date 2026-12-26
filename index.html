@@ -1,147 +1,245 @@
-<!DOCTYPE html> <!-- Tells the browser this is HTML5 -->
-<html lang="en"> <!-- Page root, language English -->
-<head> <!-- Info about the page -->
-  <meta charset="UTF-8"> <!-- Text encoding -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fit the screen width on phones -->
-  <meta name="robots" content="noindex"> <!-- Keep the mock-up out of search results -->
-  <title>Rick Casey Photography (concept)</title> <!-- Browser tab name -->
-  <link rel="stylesheet" href="styles.css?v=6"> <!-- All styling lives in styles.css -->
-</head> <!-- End of head -->
-<body> <!-- Visible page -->
-  <header> <!-- Top of the page -->
-    <h1>Rick Casey Photography</h1> <!-- Main heading -->
-    <nav class="menu" aria-label="Main"> <!-- Site menu -->
-      <a href="#gallery">Gallery</a> <!-- Jumps to Gallery -->
-      <a href="#prints-title">Prints</a> <!-- Jumps to Prints -->
-      <a href="#about">About</a> <!-- Jumps to About -->
-      <a href="#contact">Contact</a> <!-- Jumps to Contact -->
-    </nav> <!-- End of menu -->
-  </header> <!-- End of header -->
-  <main> <!-- Main content -->
-    <section class="hero" aria-label="Featured photo"> <!-- The big opening photo -->
-      <img src="images/hero.jpg" width="1600" height="1067" alt="Misty river at sunrise with hills beyond a stone wall"> <!-- Hero photo -->
-    </section> <!-- End of hero -->
-    <section class="track" id="gallery" aria-label="Flip book"> <!-- Tall area: scrolling through it flips the pages -->
-      <div class="stage"> <!-- Stays on screen while you scroll the tall area -->
-        <p>Tap right for next, left for back</p> <!-- Instruction -->
-        <input type="radio" name="photo" class="pick" id="p1" aria-label="Photo 1 of 12" checked> <!-- Picked when photo 1 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p2" aria-label="Photo 2 of 12"> <!-- Picked when photo 2 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p3" aria-label="Photo 3 of 12"> <!-- Picked when photo 3 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p4" aria-label="Photo 4 of 12"> <!-- Picked when photo 4 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p5" aria-label="Photo 5 of 12"> <!-- Picked when photo 5 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p6" aria-label="Photo 6 of 12"> <!-- Picked when photo 6 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p7" aria-label="Photo 7 of 12"> <!-- Picked when photo 7 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p8" aria-label="Photo 8 of 12"> <!-- Picked when photo 8 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p9" aria-label="Photo 9 of 12"> <!-- Picked when photo 9 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p10" aria-label="Photo 10 of 12"> <!-- Picked when photo 10 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p11" aria-label="Photo 11 of 12"> <!-- Picked when photo 11 shows; arrow keys move too -->
-        <input type="radio" name="photo" class="pick" id="p12" aria-label="Photo 12 of 12"> <!-- Picked when photo 12 shows; arrow keys move too -->
-        <div class="book"> <!-- The flip book -->
-          <div class="pile pile-next"></div> <!-- Edges of the pages still waiting, on the right -->
-          <div class="page last"><img src="images/photo-12.jpg" width="1600" height="1067" alt="Small boats moored at a marina on a calm river"></div> <!-- The last photo, under all the pages -->
-          <div class="flap page"><img src="images/photo-01.jpg" width="1600" height="1067" alt="A winding country road between stone walls and bare trees"></div> <!-- Page 1: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-02.jpg" width="1600" height="1067" alt="An old brick storefront in warm evening light"></div> <!-- Page 2: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-03.jpg" width="1600" height="1067" alt="A wooden dock reaching into calm, misty water"></div> <!-- Page 3: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-04.jpg" width="1600" height="1067" alt="A frost-covered oak leaf on the ground"></div> <!-- Page 4: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-05.jpg" width="1600" height="1067" alt="A steel truss bridge over a river at blue hour"></div> <!-- Page 5: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-06.jpg" width="1600" height="1067" alt="A weathered red barn in a snowy field"></div> <!-- Page 6: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-07.jpg" width="1600" height="1067" alt="A great blue heron wading in shallow water"></div> <!-- Page 7: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-08.jpg" width="1600" height="1067" alt="City street seen through a rainy windshield"></div> <!-- Page 8: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-09.jpg" width="1600" height="1067" alt="Weathered hands holding a vintage film camera"></div> <!-- Page 9: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-10.jpg" width="1600" height="1067" alt="A river winding between wooded hills at sunset"></div> <!-- Page 10: a whole photo that turns right to left -->
-          <div class="flap page"><img src="images/photo-11.jpg" width="1600" height="1067" alt="A snowy park bench under a lit streetlamp at night"></div> <!-- Page 11: a whole photo that turns right to left -->
-          <label class="tap left t1" for="p12"><span>Back</span></label> <!-- Left half on photo 1: go back -->
-          <label class="tap right t1" for="p2"><span>Next</span></label> <!-- Right half on photo 1: go forward -->
-          <label class="tap left t2" for="p1"><span>Back</span></label> <!-- Left half on photo 2: go back -->
-          <label class="tap right t2" for="p3"><span>Next</span></label> <!-- Right half on photo 2: go forward -->
-          <label class="tap left t3" for="p2"><span>Back</span></label> <!-- Left half on photo 3: go back -->
-          <label class="tap right t3" for="p4"><span>Next</span></label> <!-- Right half on photo 3: go forward -->
-          <label class="tap left t4" for="p3"><span>Back</span></label> <!-- Left half on photo 4: go back -->
-          <label class="tap right t4" for="p5"><span>Next</span></label> <!-- Right half on photo 4: go forward -->
-          <label class="tap left t5" for="p4"><span>Back</span></label> <!-- Left half on photo 5: go back -->
-          <label class="tap right t5" for="p6"><span>Next</span></label> <!-- Right half on photo 5: go forward -->
-          <label class="tap left t6" for="p5"><span>Back</span></label> <!-- Left half on photo 6: go back -->
-          <label class="tap right t6" for="p7"><span>Next</span></label> <!-- Right half on photo 6: go forward -->
-          <label class="tap left t7" for="p6"><span>Back</span></label> <!-- Left half on photo 7: go back -->
-          <label class="tap right t7" for="p8"><span>Next</span></label> <!-- Right half on photo 7: go forward -->
-          <label class="tap left t8" for="p7"><span>Back</span></label> <!-- Left half on photo 8: go back -->
-          <label class="tap right t8" for="p9"><span>Next</span></label> <!-- Right half on photo 8: go forward -->
-          <label class="tap left t9" for="p8"><span>Back</span></label> <!-- Left half on photo 9: go back -->
-          <label class="tap right t9" for="p10"><span>Next</span></label> <!-- Right half on photo 9: go forward -->
-          <label class="tap left t10" for="p9"><span>Back</span></label> <!-- Left half on photo 10: go back -->
-          <label class="tap right t10" for="p11"><span>Next</span></label> <!-- Right half on photo 10: go forward -->
-          <label class="tap left t11" for="p10"><span>Back</span></label> <!-- Left half on photo 11: go back -->
-          <label class="tap right t11" for="p12"><span>Next</span></label> <!-- Right half on photo 11: go forward -->
-          <label class="tap left t12" for="p11"><span>Back</span></label> <!-- Left half on photo 12: go back -->
-          <label class="tap right t12" for="p1"><span>Next</span></label> <!-- Right half on photo 12: go forward -->
-        </div> <!-- End of book -->
-      </div> <!-- End of stage -->
-    </section> <!-- End of flip book area -->
-    <section class="prints" aria-labelledby="prints-title"> <!-- Where visitors ask for prints -->
-      <h2 id="prints-title">Order prints</h2> <!-- Section heading -->
-      <p>Pick a photo. Available in 8×10, 11×14 and 16×20. Email for pricing.</p> <!-- Sizes are placeholders until Rick decides -->
-      <ul class="shop"> <!-- Grid of photos to order -->
-        <li> <!-- Print choice 1 -->
-          <img src="images/photo-01.jpg" width="1600" height="1067" alt="A winding country road between stone walls and bare trees" loading="lazy"> <!-- Small version of photo 1 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%201&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 1</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 1 -->
-        <li> <!-- Print choice 2 -->
-          <img src="images/photo-02.jpg" width="1600" height="1067" alt="An old brick storefront in warm evening light" loading="lazy"> <!-- Small version of photo 2 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%202&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 2</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 2 -->
-        <li> <!-- Print choice 3 -->
-          <img src="images/photo-03.jpg" width="1600" height="1067" alt="A wooden dock reaching into calm, misty water" loading="lazy"> <!-- Small version of photo 3 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%203&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 3</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 3 -->
-        <li> <!-- Print choice 4 -->
-          <img src="images/photo-04.jpg" width="1600" height="1067" alt="A frost-covered oak leaf on the ground" loading="lazy"> <!-- Small version of photo 4 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%204&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 4</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 4 -->
-        <li> <!-- Print choice 5 -->
-          <img src="images/photo-05.jpg" width="1600" height="1067" alt="A steel truss bridge over a river at blue hour" loading="lazy"> <!-- Small version of photo 5 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%205&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 5</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 5 -->
-        <li> <!-- Print choice 6 -->
-          <img src="images/photo-06.jpg" width="1600" height="1067" alt="A weathered red barn in a snowy field" loading="lazy"> <!-- Small version of photo 6 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%206&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 6</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 6 -->
-        <li> <!-- Print choice 7 -->
-          <img src="images/photo-07.jpg" width="1600" height="1067" alt="A great blue heron wading in shallow water" loading="lazy"> <!-- Small version of photo 7 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%207&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 7</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 7 -->
-        <li> <!-- Print choice 8 -->
-          <img src="images/photo-08.jpg" width="1600" height="1067" alt="City street seen through a rainy windshield" loading="lazy"> <!-- Small version of photo 8 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%208&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 8</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 8 -->
-        <li> <!-- Print choice 9 -->
-          <img src="images/photo-09.jpg" width="1600" height="1067" alt="Weathered hands holding a vintage film camera" loading="lazy"> <!-- Small version of photo 9 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%209&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 9</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 9 -->
-        <li> <!-- Print choice 10 -->
-          <img src="images/photo-10.jpg" width="1600" height="1067" alt="A river winding between wooded hills at sunset" loading="lazy"> <!-- Small version of photo 10 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%2010&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 10</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 10 -->
-        <li> <!-- Print choice 11 -->
-          <img src="images/photo-11.jpg" width="1600" height="1067" alt="A snowy park bench under a lit streetlamp at night" loading="lazy"> <!-- Small version of photo 11 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%2011&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 11</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 11 -->
-        <li> <!-- Print choice 12 -->
-          <img src="images/photo-12.jpg" width="1600" height="1067" alt="Small boats moored at a marina on a calm river" loading="lazy"> <!-- Small version of photo 12 -->
-          <a href="mailto:rick@example.com?subject=Print%20order%3A%20photo%2012&amp;body=Size%3A%20%0AHow%20many%3A%20">Order photo 12</a> <!-- Opens an email; example.com is a placeholder for his real address -->
-        </li> <!-- End of choice 12 -->
-      </ul> <!-- End of grid -->
-    </section> <!-- End of prints -->
-    <section class="text" id="about"> <!-- About the photographer -->
-      <h2>About</h2> <!-- Section heading -->
-      <p>Photographs by Rick Casey. His story goes here.</p> <!-- Waiting on his own words -->
-    </section> <!-- End of about -->
-    <section class="text" id="contact"> <!-- How to reach him -->
-      <h2>Contact</h2> <!-- Section heading -->
-      <p><a href="mailto:rick@example.com">Email Rick</a></p> <!-- example.com is a placeholder until he gives a real address -->
-    </section> <!-- End of contact -->
-  </main> <!-- End of main content -->
-  <footer> <!-- Bottom of the page -->
-    <p>Concept site by Guerz. Photos are AI stand-ins.</p> <!-- Says these are not his photos -->
-  </footer> <!-- End of footer -->
-</body> <!-- End of visible page -->
-</html> <!-- End of document -->
+<!DOCTYPE html>
+<html lang="en" data-theme="darkroom">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Rick Casey — Fine Art Photography &amp; Archival Prints (Concept)</title>
+  <meta name="description" content="Fine art landscape and documentary photography by Rick Casey. Browse the 12-plate interactive monograph and inquire about signed archival prints.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261226a">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to exhibition</a>
+  <aside class="concept-bar" aria-label="About this concept">
+    <p>Concept portfolio &amp; print gallery by Guerz for Rick Casey. Stand-in photographs are shown until Rick's own work is loaded.</p>
+  </aside>
+
+  <header class="top">
+    <a class="brand" href="#main">
+      <span class="brand-name">Rick Casey</span>
+      <span class="brand-sub">Fine Art Photography</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#gallery">Monograph</a>
+      <a href="#prints">Print Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Inquire</a>
+    </nav>
+    <div class="top-controls">
+      <button type="button" class="btn-ghost" id="theme-toggle" aria-pressed="false" title="Switch gallery wall lighting">Gallery Light</button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
+  </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#gallery">Monograph (12 Plates)</a>
+    <a href="#prints">Print Shop</a>
+    <a href="#about">About Rick</a>
+    <a href="#contact">Inquire</a>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <!-- EXHIBITION HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Exhibition Monograph · Selected Works</p>
+        <h1 id="hero-title">Quiet light, <em>printed to keep.</em></h1>
+        <p class="lede">Atmospheric landscapes, river mornings, and unhurried frames by Rick Casey—presented as a tactile 12-plate monograph and signed archival pigment prints.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#gallery">Open the Monograph</a>
+          <a class="btn btn-outline" href="#prints">Collect Prints</a>
+        </div>
+        <dl class="hero-specs" aria-label="Print edition details">
+          <div><dt>Edition</dt><dd>12 Selected Plates</dd></div>
+          <div><dt>Formats</dt><dd>8×10 · 11×14 · 16×20 in</dd></div>
+          <div><dt>Medium</dt><dd>Archival Pigment on Cotton Rag</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-frame">
+        <div class="mat-outer">
+          <div class="mat-inner">
+            <img src="images/hero.jpg" width="1600" height="1067" alt="Misty river at sunrise with hills beyond a stone wall" fetchpriority="high">
+          </div>
+        </div>
+        <figcaption class="plate-caption">
+          <span class="mono">PLATE 00</span>
+          <span>River Mist at First Light</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- INTERACTIVE 12-PLATE ARCHIVAL MONOGRAPH -->
+    <section class="monograph" id="gallery" aria-labelledby="monograph-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Interactive Exhibition · 12 Plates</p>
+          <h2 id="monograph-title">The Monograph</h2>
+        </div>
+        <p class="section-note">Turn pages by tapping the left or right half of the frame, swiping, or using your arrow keys.</p>
+      </div>
+
+      <div class="book-stage">
+        <div class="book-shell" id="book-shell" tabindex="0" role="region" aria-roledescription="interactive photo monograph" aria-label="12-plate photography monograph">
+          <div class="book-viewport" id="book-viewport">
+            <div class="pile-edge" id="pile-edge" aria-hidden="true"></div>
+            <div class="plate-stack" id="plate-stack">
+              <img src="images/photo-01.jpg" width="1600" height="1067" alt="A winding country road between stone walls and bare trees" class="fallback-plate">
+            </div>
+            <button type="button" class="tap-zone tap-left" id="tap-prev" aria-label="Previous photograph">
+              <span class="tap-pill" aria-hidden="true">← Prev</span>
+            </button>
+            <button type="button" class="tap-zone tap-right" id="tap-next" aria-label="Next photograph">
+              <span class="tap-pill" aria-hidden="true">Next →</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="book-meta">
+          <div class="book-meta-left">
+            <p class="plate-index mono" id="plate-index" aria-live="polite">PLATE 01 / 12</p>
+            <h3 class="plate-title" id="plate-title">Stone Wall &amp; Winding Road</h3>
+            <p class="plate-desc" id="plate-desc">A winding country road between stone walls and bare trees.</p>
+          </div>
+          <div class="book-meta-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-prev" aria-label="Previous plate">← Prev</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-next" aria-label="Next plate">Next →</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-lightbox">Full View</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-collect-current">Configure Print</button>
+          </div>
+        </div>
+
+        <!-- Contact Sheet Filmstrip -->
+        <div class="contact-sheet" role="list" aria-label="Contact sheet index" id="contact-sheet"></div>
+      </div>
+    </section>
+
+    <!-- COLLECTOR PRINT SHOP -->
+    <section class="prints" id="prints" aria-labelledby="prints-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Archival Editions · Collector Prints</p>
+          <h2 id="prints-title">Print Shop</h2>
+        </div>
+        <p class="section-note">Select any plate to preview framing finishes (unframed, matte black ash, natural oak, or walnut) and request an edition in 8×10, 11×14, or 16×20.</p>
+      </div>
+
+      <ul class="shop-grid" id="shop-grid"></ul>
+      <noscript>
+        <p class="noscript-note">Enable JavaScript to use the interactive frame previewer, or email <a href="mailto:rick@example.com">rick@example.com</a> with your plate number and preferred size.</p>
+      </noscript>
+    </section>
+
+    <!-- ABOUT & ARCHIVAL PROCESS -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">The Photographer</p>
+          <h2 id="about-title">About Rick Casey</h2>
+          <p class="about-lead">Photographs by Rick Casey. His personal artist statement, Hudson Valley roots, and camera craft story go right here.</p>
+          <p class="about-body">Every print is produced on heavyweight acid-free cotton rag with archival pigment inks, inspected by hand, and signed prior to delivery. Custom sizes and private commissions are available upon request.</p>
+        </div>
+        <aside class="studio-notes" aria-label="Archival print specifications">
+          <h3 class="mono">ARCHIVAL SPECIFICATIONS</h3>
+          <ul>
+            <li><span>Paper Stock</span><strong>Museum Cotton Rag (310 gsm)</strong></li>
+            <li><span>Standard Sizes</span><strong>8×10 · 11×14 · 16×20 in</strong></li>
+            <li><span>Presentation</span><strong>Unframed or Custom Hardwood Frame</strong></li>
+            <li><span>Authentication</span><strong>Hand-signed on verso</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT / INQUIRY -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow">Commissions &amp; Collector Inquiries</p>
+      <h2 id="contact-title">Acquire a print or start a conversation.</h2>
+      <p class="contact-copy">Looking for a custom dimension, local framing advice, or exhibition availability? Reach out directly—every inquiry goes straight to Rick.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:rick@example.com?subject=Photography%20%26%20Print%20Inquiry">Email Rick Casey</a>
+        <a class="btn btn-outline" href="#prints">Browse All 12 Plates</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Rick Casey Photography — Concept exhibition &amp; print gallery designed by Guerz.</p>
+    <p class="foot-note">Stand-in photographs and placeholder contact email shown until Rick's final portfolio &amp; pricing are added.</p>
+  </footer>
+
+  <!-- INTERACTIVE PRINT STUDIO & FRAME PREVIEW MODAL -->
+  <dialog class="studio-modal" id="print-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <div>
+          <p class="mono modal-plate" id="modal-plate">PLATE 01</p>
+          <h2 id="modal-title">Configure Archival Print</h2>
+        </div>
+        <button type="button" class="btn-close" id="modal-close" aria-label="Close print configurator">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="preview-wall" id="preview-wall" data-frame="black">
+          <div class="preview-frame">
+            <div class="preview-mat">
+              <img id="modal-img" src="images/photo-01.jpg" width="1600" height="1067" alt="">
+            </div>
+          </div>
+          <p class="preview-caption mono" id="preview-caption">11 × 14 in · Matte Black Ash Frame</p>
+        </div>
+
+        <div class="config-panel">
+          <fieldset class="config-group">
+            <legend class="mono">1. SELECT PRINT SIZE</legend>
+            <div class="option-row" id="size-options">
+              <button type="button" class="opt-btn" data-size="8×10 in" aria-pressed="false">8 × 10 in</button>
+              <button type="button" class="opt-btn" data-size="11×14 in" aria-pressed="true">11 × 14 in</button>
+              <button type="button" class="opt-btn" data-size="16×20 in" aria-pressed="false">16 × 20 in</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="config-group">
+            <legend class="mono">2. PREVIEW FRAMING</legend>
+            <div class="option-row" id="frame-options">
+              <button type="button" class="opt-btn" data-frame="unframed" data-label="Unframed Print" aria-pressed="false">Unframed</button>
+              <button type="button" class="opt-btn" data-frame="black" data-label="Matte Black Ash Frame" aria-pressed="true">Black Ash</button>
+              <button type="button" class="opt-btn" data-frame="oak" data-label="Natural White Oak Frame" aria-pressed="false">White Oak</button>
+              <button type="button" class="opt-btn" data-frame="walnut" data-label="Gallery Walnut Frame" aria-pressed="false">Walnut</button>
+            </div>
+          </fieldset>
+
+          <p class="modal-note">Signed archival pigment print on museum cotton rag. Pricing &amp; local pickup/shipping confirmed directly by Rick.</p>
+
+          <div class="modal-cta">
+            <a class="btn btn-primary btn-full" id="modal-mailto" href="mailto:rick@example.com">Inquire About This Print</a>
+            <button type="button" class="btn btn-outline btn-full" id="modal-copy">Copy Inquiry Summary</button>
+          </div>
+          <p class="copy-status mono" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <dialog class="lightbox-modal" id="lightbox-modal" aria-label="Full photograph view">
+    <div class="lightbox-bar">
+      <p class="mono" id="lb-meta">PLATE 01 / 12</p>
+      <div class="lightbox-controls">
+        <button type="button" class="btn-ghost" id="lb-prev" aria-label="Previous photograph">← Prev</button>
+        <button type="button" class="btn-ghost" id="lb-next" aria-label="Next photograph">Next →</button>
+        <button type="button" class="btn-close" id="lb-close" aria-label="Close full view">✕</button>
+      </div>
+    </div>
+    <figure class="lightbox-figure">
+      <img id="lb-img" src="images/photo-01.jpg" width="1600" height="1067" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <script type="module" src="js/gallery.js?v=20261226a"></script>
+</body>
+</html>
